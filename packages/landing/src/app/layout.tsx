@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import {
+  Caveat,
   Noto_Sans,
   Noto_Sans_JP,
   Noto_Sans_KR,
@@ -29,6 +30,10 @@ const notoSansSC = Noto_Sans_SC({
 const notoSansTC = Noto_Sans_TC({
   preload: false,
   variable: '--font-noto-sans-tc',
+});
+const caveat = Caveat({
+  preload: false,
+  variable: '--font-caveat',
 });
 
 const themeInit = `(function(){try{var d=document.documentElement;var t=localStorage.getItem('tearoff-theme')||'tearoff-light';d.setAttribute('data-theme',t);}catch(e){}})();`;
@@ -82,7 +87,7 @@ const RootLayout: FC<{ children: ReactNode }> = ({ children }) => (
     lang="en"
     data-theme="tearoff-light"
     suppressHydrationWarning
-    className={`scroll-smooth antialiased motion-reduce:scroll-auto ${notoSans.variable} ${notoSansJP.variable} ${notoSansKR.variable} ${notoSansSC.variable} ${notoSansTC.variable}`}>
+    className={`scroll-smooth antialiased motion-reduce:scroll-auto ${notoSans.variable} ${notoSansJP.variable} ${notoSansKR.variable} ${notoSansSC.variable} ${notoSansTC.variable} ${caveat.variable}`}>
     <body>
       <script dangerouslySetInnerHTML={{ __html: themeInit }} />
       <ServiceWorkerRegister />

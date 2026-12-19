@@ -25,6 +25,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@tauri-apps/plugin-notification": "^2.8.1",
     "daisyui": "5.8.3",
     "lunar-typescript": "1.8.8",
     "next": "16.5.3",

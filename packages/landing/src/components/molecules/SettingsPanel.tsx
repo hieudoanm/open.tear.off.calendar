@@ -13,6 +13,7 @@ import type { Locale, Messages } from '@/lib/i18n';
 import { LOCALES } from '@/lib/i18n';
 import type { CalendarPreferences } from '@/lib/preferences';
 import { HOLIDAY_REGIONS } from '@/data/public-holidays';
+import { QUOTE_CATEGORIES } from '@/lib/calendar';
 import type { BatteryState } from '@/lib/use-battery';
 
 export type CountdownOption = {
@@ -179,6 +180,58 @@ const BackupSettings: FC<{
   );
 };
 
+const QUOTE_CATEGORY_MESSAGE_KEYS: Record<string, keyof Messages> = {
+  wisdom: 'quoteCatWisdom',
+  life: 'quoteCatLife',
+  motivation: 'quoteCatMotivation',
+  success: 'quoteCatSuccess',
+  courage: 'quoteCatCourage',
+  happiness: 'quoteCatHappiness',
+  love: 'quoteCatLove',
+  nature: 'quoteCatNature',
+  art: 'quoteCatArt',
+};
+
+const QuoteCategorySettings: FC<{
+  messages: Messages;
+  preferences: CalendarPreferences;
+  onPreferencesChange: (patch: Partial<CalendarPreferences>) => void;
+}> = ({ messages, preferences, onPreferencesChange }) => {
+  const enabled = preferences.quoteCategories;
+  const allEnabled = enabled.length === 0;
+  const toggle = (category: string) => {
+    const current = allEnabled ? [...QUOTE_CATEGORIES] : [...enabled];
+    const next = current.includes(category)
+      ? current.filter((entry) => entry !== category)
+      : [...current, category];
+    onPreferencesChange({
+      quoteCategories: next.length === QUOTE_CATEGORIES.length ? [] : next,
+    });
+  };
+  return (
+    <fieldset className="border-base-300 mt-4 rounded-xl border p-4">
+      <legend className="px-1 text-sm font-semibold">
+        {messages.quoteCategories}
+      </legend>
+      <div className="mt-1 grid grid-cols-2 gap-x-4 sm:grid-cols-3">
+        {QUOTE_CATEGORIES.map((category) => (
+          <label
+            key={category}
+            className="flex cursor-pointer items-center gap-2 py-1 text-xs">
+            <input
+              type="checkbox"
+              className="checkbox checkbox-sm"
+              checked={allEnabled || enabled.includes(category)}
+              onChange={() => toggle(category)}
+            />
+            <span>{messages[QUOTE_CATEGORY_MESSAGE_KEYS[category]]}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+};
+
 const SettingsPanel: FC<SettingsPanelProps> = ({
   accentScheme,
   battery,
@@ -261,12 +314,13 @@ const SettingsPanel: FC<SettingsPanelProps> = ({
           value={preferences.displayMode}
           onChange={(event) =>
             onPreferencesChange({
-              displayMode: event.target.value as 'sheet' | 'clock',
+              displayMode: event.target.value as 'sheet' | 'clock' | 'week',
             })
           }
           aria-label={messages.displayMode}>
           <option value="sheet">{messages.modeSheet}</option>
           <option value="clock">{messages.modeClock}</option>
+          <option value="week">{messages.modeWeek}</option>
         </select>
       </label>
       <label className="form-control">
@@ -288,6 +342,75 @@ const SettingsPanel: FC<SettingsPanelProps> = ({
         </select>
       </label>
     </div>
+
+    <div className="mt-4 grid gap-4 sm:grid-cols-2">
+      <label className="form-control">
+        <span className="label-text mb-1 text-xs font-semibold">
+          {messages.tearStyle}
+        </span>
+        <select
+          className="select select-bordered select-sm w-full"
+          value={preferences.tearStyle}
+          onChange={(event) =>
+            onPreferencesChange({
+              tearStyle: event.target.value as
+                'tear' | 'fade' | 'slide' | 'random',
+            })
+          }
+          aria-label={messages.tearStyle}>
+          <option value="tear">{messages.tearStyleTear}</option>
+          <option value="fade">{messages.tearStyleFade}</option>
+          <option value="slide">{messages.tearStyleSlide}</option>
+          <option value="random">{messages.tearStyleRandom}</option>
+        </select>
+      </label>
+      <label className="form-control">
+        <span className="label-text mb-1 text-xs font-semibold">
+          {messages.sheetFont}
+        </span>
+        <select
+          className="select select-bordered select-sm w-full"
+          value={preferences.sheetFont}
+          onChange={(event) =>
+            onPreferencesChange({
+              sheetFont: event.target.value as
+                'classic' | 'sans' | 'serif' | 'handwriting',
+            })
+          }
+          aria-label={messages.sheetFont}>
+          <option value="classic">{messages.fontClassic}</option>
+          <option value="sans">{messages.fontSans}</option>
+          <option value="serif">{messages.fontSerif}</option>
+          <option value="handwriting">{messages.fontHandwriting}</option>
+        </select>
+      </label>
+    </div>
+
+    <label className="form-control mt-4">
+      <span className="label-text mb-1 text-xs font-semibold">
+        {messages.secondaryLocale}
+      </span>
+      <select
+        className="select select-bordered select-sm w-full"
+        value={preferences.secondaryLocale}
+        onChange={(event) =>
+          onPreferencesChange({ secondaryLocale: event.target.value })
+        }
+        aria-label={messages.secondaryLocale}>
+        <option value="none">{messages.regionNone}</option>
+        {LOCALES.map((language) => (
+          <option key={language.code} value={language.code}>
+            {language.label}
+          </option>
+        ))}
+      </select>
+    </label>
+
+    <QuoteCategorySettings
+      messages={messages}
+      preferences={preferences}
+      onPreferencesChange={onPreferencesChange}
+    />
 
     <label className="form-control mt-4">
       <span className="label-text mb-1 text-xs font-semibold">

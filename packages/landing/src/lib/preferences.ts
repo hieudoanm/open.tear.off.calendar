@@ -1,4 +1,6 @@
-export type DisplayMode = 'sheet' | 'clock';
+export type DisplayMode = 'sheet' | 'clock' | 'week';
+export type TearStyle = 'tear' | 'fade' | 'slide' | 'random';
+export type SheetFont = 'classic' | 'sans' | 'serif' | 'handwriting';
 export type TextScale = 'normal' | 'large' | 'largest';
 
 export type CalendarPreferences = {
@@ -21,6 +23,10 @@ export type CalendarPreferences = {
   nightDimmingEnd: string;
   burnInProtection: boolean;
   notificationsEnabled: boolean;
+  tearStyle: TearStyle;
+  sheetFont: SheetFont;
+  secondaryLocale: string;
+  quoteCategories: string[];
 };
 
 export const DEFAULT_PREFERENCES: CalendarPreferences = {
@@ -43,6 +49,10 @@ export const DEFAULT_PREFERENCES: CalendarPreferences = {
   nightDimmingEnd: '06:00',
   burnInProtection: false,
   notificationsEnabled: false,
+  tearStyle: 'tear',
+  sheetFont: 'classic',
+  secondaryLocale: 'none',
+  quoteCategories: [],
 };
 
 export const PREFERENCES_STORAGE_KEY = 'open-tear-off-calendar:preferences';
@@ -54,6 +64,7 @@ export const readPreferences = (): CalendarPreferences => {
     const parsed = JSON.parse(raw) as Partial<CalendarPreferences>;
     const merged = { ...DEFAULT_PREFERENCES, ...parsed };
     if (!Array.isArray(merged.pinnedCountdowns)) merged.pinnedCountdowns = [];
+    if (!Array.isArray(merged.quoteCategories)) merged.quoteCategories = [];
     return merged;
   } catch {
     return DEFAULT_PREFERENCES;

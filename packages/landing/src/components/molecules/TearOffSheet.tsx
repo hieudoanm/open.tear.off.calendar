@@ -34,6 +34,10 @@ type SheetChrome = {
   customQuotes?: Quote[];
   displayMode?: SheetDisplayMode;
   holidays?: string[];
+  sheetFont?: 'classic' | 'sans' | 'serif' | 'handwriting';
+  secondaryLocale?: string;
+  clockCountdownSummary?: string;
+  quoteCategories?: string[];
 };
 
 type SheetFaceProps = SheetSummary &
@@ -41,6 +45,19 @@ type SheetFaceProps = SheetSummary &
     date: Date;
     lunar: LunarInfo;
   };
+
+const formatSecondaryLine = (date: Date, locale: string): string => {
+  try {
+    return new Intl.DateTimeFormat(locale, {
+      weekday: 'long',
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+    }).format(date);
+  } catch {
+    return '';
+  }
+};
 
 const DetailRow: FC<{ label: string; value: string }> = ({ label, value }) => (
   <div className="flex items-baseline justify-between gap-4 border-b border-neutral-300/70 py-[1.6%] last:border-b-0">
@@ -74,15 +91,22 @@ const SheetFace: FC<SheetFaceProps> = ({
   customQuotes = [],
   displayMode = 'sheet',
   holidays = [],
+  sheetFont = 'classic',
+  secondaryLocale = 'none',
+  clockCountdownSummary,
+  quoteCategories = [],
 }) => {
   const occasion =
     [lunar.festival, ...holidays].filter(Boolean).join(' · ') ||
     lunar.solarTerm;
-  const quote = quoteForDate(date, customQuotes);
+  const quote = quoteForDate(date, customQuotes, quoteCategories);
   const hasChrome = Boolean(timeLabel || onDetails);
 
   return (
-    <div className="relative flex h-full flex-col overflow-hidden bg-white/92 text-neutral-950">
+    <div
+      className={`sheet-face-content relative flex h-full flex-col overflow-hidden bg-white/92 text-neutral-950 ${
+        sheetFont === 'classic' ? '' : `sheet-font-${sheetFont}`
+      }`}>
       <div className="calendar-accent-surface relative z-10 flex h-[8.5%] shrink-0 items-center justify-center">
         {hasChrome ? (
           <div className="calendar-content-size mx-auto grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-[4%]">
@@ -129,13 +153,18 @@ const SheetFace: FC<SheetFaceProps> = ({
                 <p className="mt-2 text-[clamp(0.78rem,2.3vmin,1rem)] font-medium tracking-[0.2em] text-neutral-500 uppercase">
                   {formatMonthYear(date, locale)} · {date.getDate()}
                 </p>
+                {clockCountdownSummary ? (
+                  <p className="mt-2 text-[clamp(0.66rem,1.9vmin,0.86rem)] font-medium text-neutral-500">
+                    {clockCountdownSummary}
+                  </p>
+                ) : null}
               </>
             ) : (
               <>
                 <p className="text-[clamp(0.78rem,2.3vmin,1rem)] font-medium tracking-[0.2em] text-neutral-500 uppercase">
                   {formatMonthYear(date, locale)}
                 </p>
-                <p className="font-serif text-[clamp(4.6rem,25vmin,8.8rem)] leading-[0.9] font-bold tracking-tighter text-neutral-950 tabular-nums">
+                <p className="sheet-handwritten font-serif text-[clamp(4.6rem,25vmin,8.8rem)] leading-[0.9] font-bold tracking-tighter text-neutral-950 tabular-nums">
                   {date.getDate()}
                 </p>
               </>
@@ -150,8 +179,13 @@ const SheetFace: FC<SheetFaceProps> = ({
             <p className="mt-1 text-[clamp(0.62rem,1.7vmin,0.78rem)] text-neutral-500">
               {lunar.dayLabel} · {lunar.monthLabel} · {lunar.yearGanZhi}
             </p>
+            {secondaryLocale !== 'none' && secondaryLocale !== locale ? (
+              <p className="mt-1 text-[clamp(0.6rem,1.6vmin,0.76rem)] text-neutral-400 italic">
+                {formatSecondaryLine(date, secondaryLocale)}
+              </p>
+            ) : null}
             <figure className="mt-[5%] max-w-full">
-              <blockquote className="line-clamp-3 text-[clamp(0.76rem,2.15vmin,1rem)] leading-snug font-medium text-balance text-neutral-700">
+              <blockquote className="sheet-handwritten line-clamp-3 text-[clamp(0.76rem,2.15vmin,1rem)] leading-snug font-medium text-balance text-neutral-700">
                 “{quote.quote}”
               </blockquote>
               <figcaption className="mt-2 text-[clamp(0.58rem,1.55vmin,0.72rem)] font-semibold tracking-[0.12em] text-neutral-500 uppercase">
@@ -224,14 +258,27 @@ const TearOffSheet: FC<
   SheetFaceProps & {
     tearFrom: Date | null;
     className?: string;
+    tearStyle?: 'tear' | 'fade' | 'slide';
   }
-> = ({ tearFrom, className = 'h-full w-full', ...current }) => (
+> = ({
+  tearFrom,
+  className = 'h-full w-full',
+  tearStyle = 'tear',
+  ...current
+}) => (
   <div className={`relative ${className}`}>
     <div className="absolute inset-0">
       <SheetFace {...current} />
     </div>
     {tearFrom ? (
-      <div className="tear-off-animation pointer-events-none absolute inset-0 z-20">
+      <div
+        className={`pointer-events-none absolute inset-0 z-20 ${
+          tearStyle === 'fade'
+            ? 'tear-fade-animation'
+            : tearStyle === 'slide'
+              ? 'tear-slide-animation'
+              : 'tear-off-animation'
+        }`}>
         <SheetFace
           {...current}
           date={tearFrom}
