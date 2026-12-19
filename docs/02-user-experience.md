@@ -27,7 +27,8 @@ surface and backdrop may span the full viewport.
 The modal has three tabs:
 
 - **Calendar** — language selector, zodiac icon, lunar details and daily quote
-- **Events** — empty state, upcoming/today events, add/delete controls
+- **Events** — built-in annual events, personal empty state, upcoming/today
+  events, add/delete controls
 - **Weather** — coordinates, geolocation, refresh, unit/status and forecast
 
 The modal is intentionally compact because the device may be small. It uses a

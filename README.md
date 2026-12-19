@@ -25,8 +25,8 @@ and keeps working offline after the first online visit.
   state.
 - **Lunar calendar context** — lunar date, zodiac, Gan-Zhi, festivals and solar
   terms calculated on device.
-- **Local events** — add/delete events with an empty state and no account or
-  backend requirement.
+- **Events** — built-in annual birthdays/holidays plus local add/delete events
+  with an empty state and no account or backend requirement.
 - **Coordinate weather** — Open-Meteo by manual latitude/longitude or optional
   browser geolocation.
 - **Multilingual** — English, Vietnamese, German, French, Italian, Korean,

@@ -32,6 +32,15 @@ The frontend imports the JSON as static application data. The quote index is
 derived from a hash of the viewed local date, making the quote stable across
 reloads while still varying by day.
 
+## Built-in annual events
+
+`packages/landing/src/data/events.ts` contains the annual event dataset migrated
+from Omni. Entries are matched by Gregorian month/day every year and include
+birthdays, holidays, celebrations, releases, milestones and organisational
+founding dates. They are read-only application data, bundled statically and
+therefore available offline. Personal events remain separate so users can
+add/delete their own reminders without mutating the built-in dataset.
+
 ## Weather data
 
 Open-Meteo responses are transient network data. A recent snapshot may be cached

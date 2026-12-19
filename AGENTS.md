@@ -15,6 +15,8 @@ Next.js 16 + Tailwind CSS v4 + DaisyUI 5 static site.
   utilities
 - `packages/landing/src/lib/use-weather.ts` — Open-Meteo loading and cache
   behavior
+- `packages/landing/src/data/events.ts` — migrated annual events dataset
+  (birthdays, holidays and foundings) matched by Gregorian month/day
 - `packages/landing/public/sw.js` — offline runtime cache
 - `packages/landing/src-tauri/` — Tauri v2 mobile shell; generated `gen/` is
   ignored and created by init commands

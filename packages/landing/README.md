@@ -21,7 +21,9 @@ pnpm run test
 - `src/app/calendar/page.tsx` — fixed-viewport tear-off calendar route
 - `src/components/molecules/` — calendar experience, sheet, modal panels and
   shared landing components
-- `src/lib/` — calendar calculations, i18n, weather state and utilities
+- `src/lib/` — calendar calculations, annual-event matching, i18n, weather state
+  and utilities
+- `src/data/events.ts` — built-in annual events migrated from Omni
 - `public/` — PWA/service-worker assets, icons, crawler metadata and manifests
 - `src-tauri/` — Tauri v2 mobile shell; generated `gen/` output is ignored
 - `scripts/` — mobile static-export preparation and orientation patching

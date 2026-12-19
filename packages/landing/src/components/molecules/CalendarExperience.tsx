@@ -8,6 +8,7 @@ import DynamicBackground from '@/components/molecules/DynamicBackground';
 import EventsPanel from '@/components/molecules/EventsPanel';
 import TearOffSheet from '@/components/molecules/TearOffSheet';
 import WeatherPanel from '@/components/molecules/WeatherPanel';
+import { annualEventsForDate } from '@/lib/annual-events';
 import type { CalendarEvent, LocationSetting } from '@/lib/calendar';
 import {
   DEFAULT_LOCATION,
@@ -248,6 +249,10 @@ const CalendarExperience: FC = () => {
     () => events.filter((event) => event.date === visibleDateKey),
     [events, visibleDateKey]
   );
+  const visibleAnnualEvents = useMemo(
+    () => annualEventsForDate(visibleDate),
+    [visibleDate]
+  );
   const lunar = useMemo(() => getLunarInfo(visibleDate), [visibleDate]);
   const weatherSummary = weather
     ? `${Math.round(weather.low)}°/${Math.round(weather.high)}° · ${weatherLabel(
@@ -281,8 +286,10 @@ const CalendarExperience: FC = () => {
               date={visibleDate}
               lunar={lunar}
               tearFrom={isToday ? tearFrom : null}
-              eventCount={visibleEvents.length}
-              firstEventTitle={visibleEvents[0]?.title}
+              eventCount={visibleEvents.length + visibleAnnualEvents.length}
+              firstEventTitle={
+                visibleEvents[0]?.title ?? visibleAnnualEvents[0]?.title
+              }
               weatherSummary={weatherSummary}
               timeLabel={
                 now ? formatTime(now, locale) : messages.loadingLocalTime
@@ -367,6 +374,7 @@ const CalendarExperience: FC = () => {
                 <EventsPanel
                   key={visibleDateKey}
                   events={events}
+                  annualEvents={visibleAnnualEvents}
                   todayKey={visibleDateKey}
                   onAdd={addEvent}
                   onDelete={deleteEvent}

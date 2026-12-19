@@ -3,11 +3,14 @@
 import type { FC, FormEvent } from 'react';
 import { useState } from 'react';
 import { PiCalendarBlank, PiPlus, PiTrash } from 'react-icons/pi';
+import type { AnnualEvent } from '@/data/events';
+import { annualEventMeta } from '@/lib/annual-events';
 import type { CalendarEvent } from '@/lib/calendar';
 import type { Messages } from '@/lib/i18n';
 
 type EventsPanelProps = {
   events: CalendarEvent[];
+  annualEvents: AnnualEvent[];
   todayKey: string;
   onAdd: (event: Omit<CalendarEvent, 'id'>) => void;
   onDelete: (id: string) => void;
@@ -36,8 +39,18 @@ const EventRow: FC<{
   </li>
 );
 
+const AnnualEventRow: FC<{ event: AnnualEvent }> = ({ event }) => (
+  <li className="border-base-300 rounded-xl border px-4 py-3">
+    <p className="font-semibold">{event.title}</p>
+    <p className="text-base-content/60 mt-1 text-xs">
+      {annualEventMeta(event)}
+    </p>
+  </li>
+);
+
 const EventsPanel: FC<EventsPanelProps> = ({
   events,
+  annualEvents,
   todayKey,
   onAdd,
   onDelete,
@@ -69,26 +82,47 @@ const EventsPanel: FC<EventsPanelProps> = ({
           </p>
         </div>
 
-        {todayEvents.length === 0 ? (
-          <div className="border-base-300 flex flex-col items-center rounded-xl border border-dashed px-5 py-8 text-center">
-            <PiCalendarBlank className="text-base-content/35 mb-3 h-9 w-9" />
-            <p className="font-semibold">{messages.noEventsToday}</p>
-            <p className="text-base-content/60 mt-1 text-sm">
-              {messages.addReminder}
-            </p>
+        {annualEvents.length > 0 ? (
+          <div>
+            <h3 className="text-base-content/70 mb-2 text-sm font-semibold">
+              {messages.annualEvents}
+            </h3>
+            <ul className="space-y-2">
+              {annualEvents.map((event) => (
+                <AnnualEventRow
+                  key={`${event.title}-${event.year}`}
+                  event={event}
+                />
+              ))}
+            </ul>
           </div>
-        ) : (
-          <ul className="space-y-2">
-            {todayEvents.map((event) => (
-              <EventRow
-                key={event.id}
-                event={event}
-                onDelete={onDelete}
-                deleteLabel={messages.deleteEvent}
-              />
-            ))}
-          </ul>
-        )}
+        ) : null}
+
+        <div>
+          <h3 className="text-base-content/70 mb-2 text-sm font-semibold">
+            {messages.personalEvents}
+          </h3>
+          {todayEvents.length === 0 ? (
+            <div className="border-base-300 flex flex-col items-center rounded-xl border border-dashed px-5 py-8 text-center">
+              <PiCalendarBlank className="text-base-content/35 mb-3 h-9 w-9" />
+              <p className="font-semibold">{messages.noEventsToday}</p>
+              <p className="text-base-content/60 mt-1 text-sm">
+                {messages.addReminder}
+              </p>
+            </div>
+          ) : (
+            <ul className="space-y-2">
+              {todayEvents.map((event) => (
+                <EventRow
+                  key={event.id}
+                  event={event}
+                  onDelete={onDelete}
+                  deleteLabel={messages.deleteEvent}
+                />
+              ))}
+            </ul>
+          )}
+        </div>
 
         {upcomingEvents.length > 0 ? (
           <div>
