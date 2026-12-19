@@ -6,6 +6,7 @@ import { PiX } from 'react-icons/pi';
 import CalendarPanel from '@/components/molecules/CalendarPanel';
 import DynamicBackground from '@/components/molecules/DynamicBackground';
 import EventsPanel from '@/components/molecules/EventsPanel';
+import TasksPanel from '@/components/molecules/TasksPanel';
 import SettingsPanel from '@/components/molecules/SettingsPanel';
 import TearOffSheet from '@/components/molecules/TearOffSheet';
 import WeekStrip from '@/components/molecules/WeekStrip';
@@ -67,6 +68,13 @@ import { useOnlineStatus } from '@/lib/use-online';
 import { useWeather } from '@/lib/use-weather';
 import type { Locale } from '@/lib/i18n';
 import { getMessages, isLocale } from '@/lib/i18n';
+import type { CalendarTask } from '@/lib/tasks';
+import {
+  TASKS_STORAGE_KEY,
+  normalizeTask,
+  readStoredTasks,
+  tasksDueOn,
+} from '@/lib/tasks';
 
 const EVENTS_STORAGE_KEY = 'open-tear-off-calendar:events';
 const LOCATION_STORAGE_KEY = 'open-tear-off-calendar:location';
@@ -240,10 +248,13 @@ const CalendarExperience: FC = () => {
   const [tearFrom, setTearFrom] = useState<Date | null>(null);
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [detailsTab, setDetailsTab] = useState<
-    'calendar' | 'events' | 'weather' | 'settings'
+    'calendar' | 'events' | 'tasks' | 'weather' | 'settings'
   >('calendar');
   const [events, setEvents] = useState<CalendarEvent[]>(() =>
     typeof window === 'undefined' ? [] : sortEvents(readStoredEvents())
+  );
+  const [tasks, setTasks] = useState<CalendarTask[]>(() =>
+    typeof window === 'undefined' ? [] : readStoredTasks(localStorage)
   );
   const [location, setLocation] = useState<LocationSetting>(() =>
     typeof window === 'undefined'
@@ -355,6 +366,13 @@ const CalendarExperience: FC = () => {
       localStorage.setItem(EVENTS_STORAGE_KEY, JSON.stringify(events));
     } catch {}
   }, [events, ready]);
+
+  useEffect(() => {
+    if (!ready) return;
+    try {
+      localStorage.setItem(TASKS_STORAGE_KEY, JSON.stringify(tasks));
+    } catch {}
+  }, [tasks, ready]);
 
   useEffect(() => {
     if (!ready) return;
@@ -538,6 +556,38 @@ const CalendarExperience: FC = () => {
     setEvents((current) => current.filter((event) => event.id !== id));
   }, []);
 
+  const createId = () =>
+    typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+      ? crypto.randomUUID()
+      : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+
+  const addTask = useCallback(
+    (task: Omit<CalendarTask, 'id' | 'done' | 'createdAt'>) => {
+      setTasks((current) => [
+        ...current,
+        {
+          ...task,
+          id: createId(),
+          done: false,
+          createdAt: dateKey(new Date()),
+        },
+      ]);
+    },
+    []
+  );
+
+  const toggleTask = useCallback((id: string) => {
+    setTasks((current) =>
+      current.map((task) =>
+        task.id === id ? { ...task, done: !task.done } : task
+      )
+    );
+  }, []);
+
+  const deleteTask = useCallback((id: string) => {
+    setTasks((current) => current.filter((task) => task.id !== id));
+  }, []);
+
   const updatePreferences = useCallback(
     (patch: Partial<CalendarPreferences>) => {
       if (patch.notificationsEnabled) {
@@ -562,6 +612,10 @@ const CalendarExperience: FC = () => {
   const visibleEvents = useMemo(
     () => events.filter((event) => eventOccursOn(event, visibleDateKey)),
     [events, visibleDateKey]
+  );
+  const dueTasks = useMemo(
+    () => tasksDueOn(tasks, visibleDateKey),
+    [tasks, visibleDateKey]
   );
   const tomorrowKey = useMemo(() => {
     const tomorrow = new Date(visibleDate);
@@ -704,6 +758,7 @@ const CalendarExperience: FC = () => {
       version: 1,
       exportedAt: new Date().toISOString(),
       events,
+      tasks,
       location,
       locale,
       accentScheme,
@@ -718,13 +773,14 @@ const CalendarExperience: FC = () => {
     anchor.download = 'open-tear-off-calendar-backup.json';
     anchor.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-  }, [events, location, locale, accentScheme, preferences]);
+  }, [events, tasks, location, locale, accentScheme, preferences]);
 
   const importBackup = useCallback((file: File) => {
     void file.text().then((text) => {
       try {
         const backup = JSON.parse(text) as {
           events?: CalendarEvent[];
+          tasks?: CalendarTask[];
           location?: LocationSetting;
           locale?: Locale;
           accentScheme?: AccentScheme;
@@ -736,6 +792,12 @@ const CalendarExperience: FC = () => {
             EVENTS_STORAGE_KEY,
             JSON.stringify(backup.events)
           );
+        }
+        if (Array.isArray(backup.tasks)) {
+          const restored = backup.tasks
+            .map((task) => normalizeTask(task))
+            .filter((task): task is CalendarTask => task !== null);
+          localStorage.setItem(TASKS_STORAGE_KEY, JSON.stringify(restored));
         }
         if (backup.location) {
           localStorage.setItem(
@@ -865,9 +927,15 @@ const CalendarExperience: FC = () => {
               lunar={lunar}
               tearFrom={isToday ? tearFrom : null}
               tearStyle={resolvedTearStyle}
-              eventCount={visibleEvents.length + visibleAnnualEvents.length}
+              eventCount={
+                visibleEvents.length +
+                visibleAnnualEvents.length +
+                dueTasks.length
+              }
               firstEventTitle={
-                visibleEvents[0]?.title ?? visibleAnnualEvents[0]?.title
+                dueTasks[0]?.title ??
+                visibleEvents[0]?.title ??
+                visibleAnnualEvents[0]?.title
               }
               weatherSummary={weatherSummary}
               nextEventSummary={
@@ -964,6 +1032,14 @@ const CalendarExperience: FC = () => {
               <button
                 type="button"
                 role="tab"
+                aria-selected={detailsTab === 'tasks'}
+                className={`btn btn-sm ${detailsTab === 'tasks' ? 'btn-primary' : 'btn-ghost'}`}
+                onClick={() => setDetailsTab('tasks')}>
+                {messages.tasks}
+              </button>
+              <button
+                type="button"
+                role="tab"
                 aria-selected={detailsTab === 'weather'}
                 className={`btn btn-sm ${detailsTab === 'weather' ? 'btn-primary' : 'btn-ghost'}`}
                 onClick={() => setDetailsTab('weather')}>
@@ -1012,6 +1088,15 @@ const CalendarExperience: FC = () => {
                   onAdd={addEvent}
                   onImport={importEvents}
                   onDelete={deleteEvent}
+                  messages={messages}
+                />
+              ) : detailsTab === 'tasks' ? (
+                <TasksPanel
+                  tasks={tasks}
+                  todayKey={dateKey(displayedDate)}
+                  onAdd={addTask}
+                  onToggle={toggleTask}
+                  onDelete={deleteTask}
                   messages={messages}
                 />
               ) : detailsTab === 'weather' ? (

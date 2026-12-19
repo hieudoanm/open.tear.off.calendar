@@ -41,8 +41,10 @@ and keeps working offline after the first online visit.
 - **Regional public holidays** — legal holidays for Vietnam, the United States,
   Germany, France, Italy, Japan and Korea, including Easter-dependent,
   floating-weekday and Happy Monday calculations.
-- **Backup and restore** — full settings, events, location and accent export as
-  a single JSON file with one-click re-import.
+- **Tasks** — a built-in to-do list with optional due dates, overdue
+  highlighting, completion tracking and due tasks surfaced on the sheet itself.
+- **Backup and restore** — full settings, events, tasks, location and accent
+  export as a single JSON file with one-click re-import.
 - **Coordinate weather** — Open-Meteo by manual latitude/longitude or optional
   browser geolocation, including precipitation probability, hourly sparkline, UV
   index and air quality.
