@@ -14,10 +14,15 @@ depend on network access.
 
 ## Festivals and solar terms
 
-The calendar includes a curated/local calculation layer for festivals and solar
-terms. These are culturally nuanced: names and observances differ by country,
-region and household. The implementation should prefer accurate calculation and
-clear labels over broad claims of universal correctness.
+The calendar includes a curated/local calculation layer for lunar festivals,
+religious observances, auspicious/inauspicious hours and exact solar-term times.
+Christian movable feasts, tabular Islamic dates, major Hebrew calendar
+observances and Buddhist/Taoist entries from `lunar-typescript` are included.
+These are culturally nuanced: names and observances differ by country, region
+and household. The implementation should prefer accurate calculation and clear
+labels over broad claims of universal correctness. Islamic entries are
+explicitly labelled tabular because local moon sighting can shift observed
+dates.
 
 ## Zodiac presentation
 

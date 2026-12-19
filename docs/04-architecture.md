@@ -19,8 +19,12 @@ The web application is a static Next.js export. There is no application server.
 The browser runtime owns:
 
 - date/time observation and midnight scheduling
-- lunar calendar computation
+- lunar calendar, festival, observance and almanac computation
+- local sunrise/sunset and moon-phase computation
 - event persistence in `localStorage`
+- battery state when the webview exposes the Battery Status API
+- local ICS import/export and browser Notification delivery
+- night-dimming scheduling and burn-in-prevention offsets
 - language detection/persistence
 - weather fetching and cache fallback
 - service-worker asset/runtime caching

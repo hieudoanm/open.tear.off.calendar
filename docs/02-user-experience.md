@@ -19,17 +19,22 @@ page scrolling. The main sheet hierarchy is:
 4. quote and compact festival/zodiac context
 5. previous/Today/next navigation at the bottom
 
-The content column is limited by the 9:16 measure while the black header,
-surface and backdrop may span the full viewport.
+The content column is capped at a readable maximum width while the accent
+header, surface and backdrop may span the full viewport.
 
 ## Details modal
 
-The modal has three tabs:
+The modal has four tabs:
 
-- **Calendar** — language selector, zodiac icon, lunar details and daily quote
-- **Events** — built-in annual events, personal empty state, upcoming/today
-  events, add/delete controls
-- **Weather** — coordinates, geolocation, refresh, unit/status and forecast
+- **Calendar** — zodiac icon, daily quote, mini month navigation and collapsible
+  groups for date metrics, extended sun/moon data, selectable countdowns, lunar
+  calendar, observances and solar-term/almanac details
+- **Events** — built-in annual events, next-event countdown, ICS import/export,
+  personal empty state, upcoming/today events, add/delete controls
+- **Weather** — coordinates, geolocation, refresh, precipitation probability,
+  hourly temperature/precipitation sparkline, UV index, air quality and daylight
+- **Settings** — language, accent selection, featured countdown, almanac
+  visibility, battery, night dimming, burn-in protection and notifications
 
 The modal is intentionally compact because the device may be small. It uses a
 single-column layout rather than a dashboard-like multi-pane arrangement.

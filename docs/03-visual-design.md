@@ -2,16 +2,17 @@
 
 ## Principles
 
-The design follows the repository's monochrome interpretation of the “AI unslop”
-rules: remove filler, establish clear hierarchy, use real product UI, keep icons
-consistent and reserve animation for feedback.
+The design follows the repository's monochrome-first interpretation of the “AI
+unslop” rules: remove filler, establish clear hierarchy, use real product UI,
+keep icons consistent and reserve animation for feedback.
 
 ## Colour
 
 - Primary surfaces: black `#111111` and white.
 - Supporting surfaces: neutral greys.
-- Amber/red only communicate warning/error/offline states.
-- No brand gradient and no decorative colour palette.
+- The default accent is monochrome; users may choose red, blue or green accents.
+- Accent colour identifies interactive chrome rather than status or severity.
+- No brand gradient and no decorative colour palette beyond the selected accent.
 
 ## Shape and spacing
 
@@ -19,7 +20,7 @@ consistent and reserve animation for feedback.
 - The interface is flat; shadows are either absent or restrained structural
   cues.
 - The outer calendar surface fills the viewport. Inner readability is controlled
-  by spacing and the centered 9:16 content measure.
+  by spacing and the centered narrow content measure.
 - Quarter-radius relationships should remain consistent when nested cards are
   introduced.
 

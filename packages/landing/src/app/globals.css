@@ -76,6 +76,52 @@
   --noise: 0;
 }
 
+:root {
+  --calendar-accent: #111111;
+  --calendar-accent-content: #ffffff;
+}
+
+[data-accent='red'] {
+  --color-primary: #dc2626;
+  --color-primary-content: #ffffff;
+  --calendar-accent: #dc2626;
+  --calendar-accent-content: #ffffff;
+}
+
+[data-accent='blue'] {
+  --color-primary: #2563eb;
+  --color-primary-content: #ffffff;
+  --calendar-accent: #2563eb;
+  --calendar-accent-content: #ffffff;
+}
+
+[data-accent='green'] {
+  --color-primary: #15803d;
+  --color-primary-content: #ffffff;
+  --calendar-accent: #15803d;
+  --calendar-accent-content: #ffffff;
+}
+
+.calendar-accent-surface {
+  background-color: var(--calendar-accent);
+  color: var(--calendar-accent-content);
+}
+
+.calendar-accent-button {
+  border-color: transparent;
+  background-color: var(--calendar-accent);
+  color: var(--calendar-accent-content);
+}
+
+.calendar-accent-button:hover,
+.calendar-accent-button:focus-visible {
+  background-color: color-mix(
+    in oklab,
+    var(--calendar-accent) 88%,
+    var(--calendar-accent-content)
+  );
+}
+
 [data-theme='tearoff-dark'] .theme-icon-moon,
 [data-theme='tearoff-light'] .theme-icon-sun {
   display: none;
@@ -152,11 +198,57 @@ main {
 }
 
 .calendar-content-size {
-  width: min(100%, 56.25vh);
+  width: 100%;
+  max-width: 30rem;
 }
 
-@supports (height: 100dvh) {
-  .calendar-content-size {
-    width: min(100%, 56.25dvh);
+.sheet-cluster {
+  display: contents;
+}
+
+@media (orientation: landscape) and (min-width: 600px) {
+  .sheet-main {
+    flex-direction: row !important;
+    column-gap: 5%;
   }
+  .sheet-cluster {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 0;
+  }
+  .sheet-cluster-side {
+    align-items: flex-start;
+    text-align: left;
+    max-width: 48%;
+  }
+  .sheet-cluster-side figure {
+    margin-top: 8%;
+  }
+}
+
+@media print {
+  body {
+    background: white !important;
+  }
+  body * {
+    visibility: hidden;
+  }
+  .print-sheet-area,
+  .print-sheet-area * {
+    visibility: visible;
+  }
+  .print-sheet-area {
+    position: fixed !important;
+    inset: 0 !important;
+    transform: none !important;
+    zoom: 1 !important;
+  }
+  .print-sheet-area button {
+    visibility: hidden !important;
+  }
+}
+
+@page {
+  margin: 0;
 }

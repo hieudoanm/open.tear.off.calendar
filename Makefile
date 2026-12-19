@@ -1,4 +1,4 @@
-.PHONY: dev build test lint typecheck format assets mobile-ios mobile-android verify
+.PHONY: dev build test lint typecheck format assets demo-gif mobile-ios mobile-android verify
 
 dev: ## Start the Next.js development server
 	pnpm dev
@@ -23,6 +23,9 @@ format: ## Format workspace files and Rust sources
 assets: ## Regenerate and sync branding assets
 	./assets/svg-to-png.sh
 	./assets/sync-assets.sh
+
+demo-gif: ## Convert the captured tear-off MP4 into a GIF
+	./assets/mp4-to-gif.sh assets/demo/tear-off.mp4 assets/demo/tear-off.gif 15 480
 
 mobile-ios: ## Build an unsigned local iOS archive
 	pnpm --filter @open-tear-off-calendar/landing exec tauri ios build --ci --debug --no-sign --archive-only

@@ -5,19 +5,101 @@ import { useState } from 'react';
 import {
   PiArrowClockwise,
   PiCrosshair,
+  PiDrop,
+  PiSunHorizon,
   PiThermometer,
   PiWind,
 } from 'react-icons/pi';
+import type { SunTimes } from '@/lib/astronomy';
 import type {
   LocationSetting,
   WeatherSnapshot,
   WeatherStatus,
 } from '@/lib/calendar';
-import { roundCoordinate, weatherLabel } from '@/lib/calendar';
+import { formatShortTime, roundCoordinate, weatherLabel } from '@/lib/calendar';
 import type { Messages } from '@/lib/i18n';
+
+const HourlySparkline: FC<{
+  temperature: (number | null)[];
+  precipitation: (number | null)[];
+  temperatureLabel: string;
+  precipitationLabel: string;
+  title: string;
+}> = ({
+  temperature,
+  precipitation,
+  temperatureLabel,
+  precipitationLabel,
+  title,
+}) => {
+  const values = temperature
+    .map((value, index) => ({ value, index }))
+    .filter(
+      (point): point is { value: number; index: number } =>
+        typeof point.value === 'number'
+    );
+  if (values.length < 2) return null;
+  const minimum = Math.min(...values.map((point) => point.value));
+  const maximum = Math.max(...values.map((point) => point.value));
+  const range = maximum - minimum || 1;
+  const width = 100;
+  const height = 34;
+  const points = values
+    .map((point) => {
+      const x = (point.index / Math.max(1, temperature.length - 1)) * width;
+      const y = height - ((point.value - minimum) / range) * (height - 4) - 2;
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    })
+    .join(' ');
+
+  return (
+    <div className="border-base-300 mt-3 rounded-xl border p-4">
+      <div className="mb-3 flex items-center justify-between gap-3">
+        <h3 className="text-sm font-semibold">{title}</h3>
+        <p className="text-base-content/60 text-xs tabular-nums">
+          {Math.round(minimum)}° / {Math.round(maximum)}°
+        </p>
+      </div>
+      <svg
+        viewBox={`0 0 ${width} ${height}`}
+        className="text-primary h-16 w-full"
+        role="img"
+        aria-label={temperatureLabel}
+        preserveAspectRatio="none">
+        <polyline
+          points={points}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinejoin="round"
+          strokeLinecap="round"
+          vectorEffect="non-scaling-stroke"
+        />
+      </svg>
+      <div
+        className="mt-2 flex h-8 items-end gap-[2px]"
+        aria-label={precipitationLabel}>
+        {precipitation.slice(0, 24).map((value, index) => (
+          <span
+            key={index}
+            className="bg-primary/55 min-w-1 flex-1 rounded-sm"
+            style={{ height: `${Math.max(4, value ?? 0)}%` }}
+            title={`${index}:00 · ${value ?? 0}%`}
+          />
+        ))}
+      </div>
+      <div className="text-base-content/50 mt-2 flex justify-between text-xs">
+        <span>{temperatureLabel}</span>
+        <span>{precipitationLabel}</span>
+      </div>
+    </div>
+  );
+};
 
 type WeatherPanelProps = {
   location: LocationSetting;
+  locale: string;
+  sunTimes: SunTimes;
   weather: WeatherSnapshot | null;
   status: WeatherStatus;
   isOnline: boolean;
@@ -29,6 +111,8 @@ type WeatherPanelProps = {
 
 const WeatherPanel: FC<WeatherPanelProps> = ({
   location,
+  locale,
+  sunTimes,
   weather,
   status,
   isOnline,
@@ -113,7 +197,7 @@ const WeatherPanel: FC<WeatherPanelProps> = ({
                 {messages.cachedSnapshot}
               </div>
             ) : null}
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               <div className="bg-base-200 rounded-xl p-4">
                 <PiThermometer className="text-primary mb-2 h-5 w-5" />
                 <p className="text-3xl font-bold tabular-nums">
@@ -143,7 +227,67 @@ const WeatherPanel: FC<WeatherPanelProps> = ({
                   {messages.humidity} {Math.round(weather.humidity)}%
                 </p>
               </div>
+              <div className="bg-base-200 rounded-xl p-4">
+                <PiDrop className="text-primary mb-2 h-5 w-5" />
+                <p className="text-xl font-bold tabular-nums">
+                  {typeof weather.precipitationProbability === 'number'
+                    ? `${Math.round(weather.precipitationProbability)}%`
+                    : messages.none}
+                </p>
+                <p className="text-base-content/60 text-xs">
+                  {messages.precipitation}
+                </p>
+              </div>
             </div>
+            <div className="mt-3 grid grid-cols-2 gap-3">
+              <div className="border-base-300 rounded-xl border px-4 py-3">
+                <p className="text-base-content/50 text-xs font-semibold uppercase">
+                  {messages.uvIndex}
+                </p>
+                <p className="mt-1 text-lg font-bold tabular-nums">
+                  {typeof weather.uvIndexMax === 'number'
+                    ? weather.uvIndexMax.toFixed(1)
+                    : messages.none}
+                </p>
+              </div>
+              <div className="border-base-300 rounded-xl border px-4 py-3">
+                <p className="text-base-content/50 text-xs font-semibold uppercase">
+                  {messages.airQuality}
+                </p>
+                <p className="mt-1 text-sm font-semibold tabular-nums">
+                  {typeof weather.usAqi === 'number'
+                    ? `${messages.usAqi} ${Math.round(weather.usAqi)}`
+                    : messages.none}
+                  {typeof weather.pm25 === 'number'
+                    ? ` · ${messages.pm25} ${weather.pm25.toFixed(1)}`
+                    : ''}
+                </p>
+              </div>
+            </div>
+            <div className="border-base-300 mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border px-4 py-3">
+              <div className="flex items-center gap-2">
+                <PiSunHorizon className="text-primary h-5 w-5" />
+                <span className="text-sm font-semibold">
+                  {messages.daylight}
+                </span>
+              </div>
+              <p className="text-sm tabular-nums">
+                {sunTimes.sunrise
+                  ? formatShortTime(sunTimes.sunrise, locale, sunTimes.timeZone)
+                  : messages.none}
+                {' · '}
+                {sunTimes.sunset
+                  ? formatShortTime(sunTimes.sunset, locale, sunTimes.timeZone)
+                  : messages.none}
+              </p>
+            </div>
+            <HourlySparkline
+              temperature={weather.hourlyTemperature ?? []}
+              precipitation={weather.hourlyPrecipitationProbability ?? []}
+              temperatureLabel={messages.temperature}
+              precipitationLabel={messages.precipitation}
+              title={messages.hourlyForecast}
+            />
           </div>
         ) : (
           <div className="border-base-300 text-base-content/60 rounded-xl border border-dashed p-5 text-sm">

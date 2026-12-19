@@ -1,18 +1,35 @@
 'use client';
 
 import type { FC, FormEvent } from 'react';
-import { useState } from 'react';
-import { PiCalendarBlank, PiPlus, PiTrash } from 'react-icons/pi';
+import { useRef, useState } from 'react';
+import {
+  PiCalendarBlank,
+  PiDownloadSimple,
+  PiPlus,
+  PiTrash,
+  PiUploadSimple,
+} from 'react-icons/pi';
 import type { AnnualEvent } from '@/data/events';
-import { annualEventMeta } from '@/lib/annual-events';
+import {
+  annualEventAgeLabel,
+  annualEventAnniversary,
+  annualEventMeta,
+} from '@/lib/annual-events';
 import type { CalendarEvent } from '@/lib/calendar';
+import { eventDayOfSpan } from '@/lib/calendar';
+import type { EventCountdown } from '@/lib/date-metrics';
+import { formatCountdown } from '@/lib/date-metrics';
+import { eventsToIcs, parseIcsEvents } from '@/lib/ics';
 import type { Messages } from '@/lib/i18n';
 
 type EventsPanelProps = {
   events: CalendarEvent[];
+  nextEvent: EventCountdown | null;
   annualEvents: AnnualEvent[];
   todayKey: string;
+  viewDate: Date;
   onAdd: (event: Omit<CalendarEvent, 'id'>) => void;
+  onImport: (events: Array<Omit<CalendarEvent, 'id'>>) => void;
   onDelete: (id: string) => void;
   messages: Messages;
 };
@@ -21,13 +38,25 @@ const EventRow: FC<{
   event: CalendarEvent;
   onDelete: (id: string) => void;
   deleteLabel: string;
-}> = ({ event, onDelete, deleteLabel }) => (
+  todayKey: string;
+  dayOfSpanLabel: (day: number, total: number) => string;
+}> = ({ event, onDelete, deleteLabel, todayKey, dayOfSpanLabel }) => (
   <li className="bg-base-200 flex items-center justify-between gap-3 rounded-xl px-4 py-3">
     <div className="min-w-0">
       <p className="truncate font-semibold">{event.title}</p>
       <p className="text-base-content/60 text-xs tabular-nums">
-        {event.date} · {event.time}
+        {event.endDate && event.endDate > event.date
+          ? `${event.date} → ${event.endDate} · ${event.time}`
+          : `${event.date} · ${event.time}`}
       </p>
+      {(() => {
+        const span = eventDayOfSpan(event, todayKey);
+        return span && span.total > 1 ? (
+          <p className="text-primary mt-0.5 text-xs font-semibold">
+            {dayOfSpanLabel(span.day, span.total)}
+          </p>
+        ) : null;
+      })()}
     </div>
     <button
       type="button"
@@ -39,26 +68,52 @@ const EventRow: FC<{
   </li>
 );
 
-const AnnualEventRow: FC<{ event: AnnualEvent }> = ({ event }) => (
-  <li className="border-base-300 rounded-xl border px-4 py-3">
-    <p className="font-semibold">{event.title}</p>
-    <p className="text-base-content/60 mt-1 text-xs">
-      {annualEventMeta(event)}
-    </p>
-  </li>
-);
+const AnnualEventRow: FC<{
+  event: AnnualEvent;
+  date: Date;
+  turnsLabel: (age: number) => string;
+  yearsLabel: (count: number) => string;
+}> = ({ event, date, turnsLabel, yearsLabel }) => {
+  const age = annualEventAgeLabel(event, date);
+  const anniversary = annualEventAnniversary(event, date);
+  return (
+    <li className="border-base-300 rounded-xl border px-4 py-3">
+      <p className="font-semibold">
+        {event.title}
+        {age !== null ? (
+          <span className="text-primary ml-2 text-xs font-semibold">
+            {turnsLabel(age)}
+          </span>
+        ) : anniversary !== null && anniversary > 0 ? (
+          <span className="text-primary ml-2 text-xs font-semibold">
+            {yearsLabel(anniversary)}
+          </span>
+        ) : null}
+      </p>
+      <p className="text-base-content/60 mt-1 text-xs">
+        {annualEventMeta(event)}
+      </p>
+    </li>
+  );
+};
 
 const EventsPanel: FC<EventsPanelProps> = ({
   events,
+  nextEvent,
   annualEvents,
   todayKey,
+  viewDate,
   onAdd,
+  onImport,
   onDelete,
   messages,
 }) => {
+  const fileInput = useRef<HTMLInputElement>(null);
   const [title, setTitle] = useState('');
   const [date, setDate] = useState(todayKey);
   const [time, setTime] = useState('09:00');
+  const [endDate, setEndDate] = useState('');
+  const [importError, setImportError] = useState(false);
   const todayEvents = events.filter((event) => event.date === todayKey);
   const upcomingEvents = events
     .filter((event) => event.date > todayKey)
@@ -68,8 +123,34 @@ const EventsPanel: FC<EventsPanelProps> = ({
     event.preventDefault();
     const trimmed = title.trim();
     if (!trimmed || !date) return;
-    onAdd({ title: trimmed, date, time });
+    onAdd({
+      title: trimmed,
+      date,
+      time,
+      ...(endDate && endDate > date ? { endDate } : {}),
+    });
     setTitle('');
+    setEndDate('');
+  };
+
+  const importFile = async (file: File | undefined) => {
+    if (!file) return;
+    const imported = parseIcsEvents(await file.text());
+    setImportError(imported.length === 0);
+    if (imported.length > 0) onImport(imported);
+    if (fileInput.current) fileInput.current.value = '';
+  };
+
+  const exportEvents = () => {
+    const blob = new Blob([eventsToIcs(events)], {
+      type: 'text/calendar;charset=utf-8',
+    });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = 'open-tear-off-calendar.ics';
+    anchor.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
   return (
@@ -82,6 +163,55 @@ const EventsPanel: FC<EventsPanelProps> = ({
           </p>
         </div>
 
+        <div className="border-base-300 rounded-xl border px-4 py-3">
+          <p className="text-base-content/50 text-xs font-semibold tracking-[0.12em] uppercase">
+            {messages.countdownNextEvent}
+          </p>
+          <p className="mt-1 text-sm font-semibold">
+            {nextEvent
+              ? `${nextEvent.title} · ${formatCountdown(messages, nextEvent)}`
+              : messages.noUpcomingEvents}
+          </p>
+          {nextEvent ? (
+            <p className="text-base-content/60 mt-1 text-xs tabular-nums">
+              {nextEvent.date}
+            </p>
+          ) : null}
+        </div>
+
+        <div>
+          <h3 className="text-base-content/70 mb-2 text-sm font-semibold">
+            {messages.dataBackup}
+          </h3>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              className="btn btn-outline btn-sm"
+              onClick={() => fileInput.current?.click()}>
+              <PiUploadSimple className="h-4 w-4" />
+              {messages.importIcs}
+            </button>
+            <button
+              type="button"
+              className="btn btn-outline btn-sm"
+              onClick={exportEvents}
+              disabled={events.length === 0}>
+              <PiDownloadSimple className="h-4 w-4" />
+              {messages.exportIcs}
+            </button>
+          </div>
+          <input
+            ref={fileInput}
+            type="file"
+            accept=".ics,text/calendar"
+            className="hidden"
+            onChange={(event) => void importFile(event.target.files?.[0])}
+          />
+          {importError ? (
+            <p className="text-error mt-2 text-sm">{messages.icsImportError}</p>
+          ) : null}
+        </div>
+
         {annualEvents.length > 0 ? (
           <div>
             <h3 className="text-base-content/70 mb-2 text-sm font-semibold">
@@ -92,6 +222,13 @@ const EventsPanel: FC<EventsPanelProps> = ({
                 <AnnualEventRow
                   key={`${event.title}-${event.year}`}
                   event={event}
+                  date={viewDate}
+                  turnsLabel={(age) =>
+                    messages.turnsAge.replace('{age}', String(age))
+                  }
+                  yearsLabel={(count) =>
+                    messages.anniversaryYears.replace('{count}', String(count))
+                  }
                 />
               ))}
             </ul>
@@ -118,6 +255,12 @@ const EventsPanel: FC<EventsPanelProps> = ({
                   event={event}
                   onDelete={onDelete}
                   deleteLabel={messages.deleteEvent}
+                  todayKey={todayKey}
+                  dayOfSpanLabel={(day, total) =>
+                    messages.dayOfSpan
+                      .replace('{day}', String(day))
+                      .replace('{total}', String(total))
+                  }
                 />
               ))}
             </ul>
@@ -136,6 +279,12 @@ const EventsPanel: FC<EventsPanelProps> = ({
                   event={event}
                   onDelete={onDelete}
                   deleteLabel={messages.deleteEvent}
+                  todayKey={todayKey}
+                  dayOfSpanLabel={(day, total) =>
+                    messages.dayOfSpan
+                      .replace('{day}', String(day))
+                      .replace('{total}', String(total))
+                  }
                 />
               ))}
             </ul>
@@ -166,6 +315,18 @@ const EventsPanel: FC<EventsPanelProps> = ({
               aria-label={messages.eventTime}
             />
           </div>
+          <input
+            className="input input-bordered w-full"
+            type="date"
+            value={endDate}
+            min={date}
+            onChange={(event) => setEndDate(event.target.value)}
+            aria-label={messages.endDateOptional}
+            title={messages.endDateOptional}
+          />
+          <p className="text-base-content/50 -mt-2 text-xs">
+            {messages.endDateOptional}
+          </p>
           <button
             type="submit"
             className="btn btn-primary"

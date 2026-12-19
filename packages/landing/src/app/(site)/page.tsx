@@ -62,7 +62,7 @@ const Home: FC = () => (
       primary={{ label: 'Open the calendar', href: '/calendar/' }}
       secondary={{ label: 'Setup steps', href: '#setup' }}
       stats={[
-        { value: '9:16', label: 'portrait sheet' },
+        { value: '9', label: 'languages' },
         { value: '00:00', label: 'local tear-off' },
         { value: '0', label: 'accounts required' },
       ]}>

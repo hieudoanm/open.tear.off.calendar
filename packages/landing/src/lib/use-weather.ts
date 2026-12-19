@@ -19,6 +19,12 @@ type OpenMeteoResponse = {
   daily?: {
     temperature_2m_max?: number[];
     temperature_2m_min?: number[];
+    precipitation_probability_max?: (number | null)[];
+    uv_index_max?: (number | null)[];
+  };
+  hourly?: {
+    temperature_2m?: (number | null)[];
+    precipitation_probability?: (number | null)[];
   };
 };
 
@@ -60,6 +66,19 @@ const parseWeather = (payload: OpenMeteoResponse): WeatherSnapshot => {
     weatherCode: current.weather_code,
     high: payload.daily?.temperature_2m_max?.[0] ?? current.temperature_2m,
     low: payload.daily?.temperature_2m_min?.[0] ?? current.temperature_2m,
+    precipitationProbability:
+      typeof payload.daily?.precipitation_probability_max?.[0] === 'number'
+        ? payload.daily.precipitation_probability_max[0]
+        : null,
+    uvIndexMax:
+      typeof payload.daily?.uv_index_max?.[0] === 'number'
+        ? payload.daily.uv_index_max[0]
+        : null,
+    usAqi: null,
+    pm25: null,
+    hourlyTemperature: payload.hourly?.temperature_2m?.slice(0, 24) ?? [],
+    hourlyPrecipitationProbability:
+      payload.hourly?.precipitation_probability?.slice(0, 24) ?? [],
     updatedAt: new Date().toISOString(),
   };
 };
@@ -105,7 +124,10 @@ export const useWeather = (
           longitude: String(location.lng),
           current:
             'temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m',
-          daily: 'temperature_2m_max,temperature_2m_min',
+          daily:
+            'temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max',
+          hourly: 'temperature_2m,precipitation_probability',
+          forecast_days: '1',
           timezone: 'auto',
         });
         const response = await fetch(
@@ -116,6 +138,31 @@ export const useWeather = (
         const snapshot = parseWeather(
           (await response.json()) as OpenMeteoResponse
         );
+        try {
+          const airQualityParams = new URLSearchParams({
+            latitude: String(location.lat),
+            longitude: String(location.lng),
+            current: 'us_aqi,pm2_5',
+            timezone: 'auto',
+          });
+          const airQualityResponse = await fetch(
+            `https://air-quality-api.open-meteo.com/v1/air-quality?${airQualityParams}`,
+            { signal: controller.signal }
+          );
+          if (airQualityResponse.ok) {
+            const airQuality = (await airQualityResponse.json()) as {
+              current?: { us_aqi?: number; pm2_5?: number };
+            };
+            snapshot.usAqi =
+              typeof airQuality.current?.us_aqi === 'number'
+                ? airQuality.current.us_aqi
+                : null;
+            snapshot.pm25 =
+              typeof airQuality.current?.pm2_5 === 'number'
+                ? airQuality.current.pm2_5
+                : null;
+          }
+        } catch {}
         if (cancelled) return;
         writeCache(location, snapshot);
         setWeather(snapshot);

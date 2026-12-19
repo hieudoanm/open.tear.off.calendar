@@ -1,9 +1,13 @@
 import type { FC } from 'react';
 import { backgroundArtwork, backgroundColor, dateKey } from '@/lib/calendar';
 
-const DynamicBackground: FC<{ date: Date }> = ({ date }) => {
+const DynamicBackground: FC<{ date: Date; photoUrl?: string | null }> = ({
+  date,
+  photoUrl = null,
+}) => {
   const key = dateKey(date);
-  const imageUrl = `https://picsum.photos/seed/open-tear-off-${key}/1080/1920`;
+  const imageUrl =
+    photoUrl ?? `https://picsum.photos/seed/open-tear-off-${key}/1080/1920`;
 
   return (
     <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
@@ -20,7 +24,7 @@ const DynamicBackground: FC<{ date: Date }> = ({ date }) => {
         }}
       />
       <div
-        className="absolute inset-0 opacity-28 grayscale"
+        className={`absolute inset-0 ${photoUrl ? 'opacity-60' : 'opacity-28 grayscale'}`}
         style={{
           backgroundImage: `url("${imageUrl}")`,
           backgroundPosition: 'center',

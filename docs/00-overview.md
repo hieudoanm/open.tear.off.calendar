@@ -13,7 +13,7 @@ and open in fullscreen, kiosk or home-screen mode.
 
 ## Goals
 
-- Present the current day in a vertical, high-contrast 9:16 composition.
+- Present the current day in a vertical, high-contrast composition.
 - Work offline after the first successful online visit.
 - Calculate lunar calendar information locally without a calendar API.
 - Show local events without requiring an account or backend.

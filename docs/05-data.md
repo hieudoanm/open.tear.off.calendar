@@ -12,8 +12,9 @@ prefixed to reduce collisions.
 | Weather coordinates/cache | Persisted weather hook state/cache                       |
 | Service-worker cache      | Cache Storage entries for shell/static/runtime resources |
 
-Events are local to the device and browser/profile. There is no sync or export
-format yet.
+Events are local to the device and browser/profile. They can be exported as an
+ICS file and non-duplicate ICS events can be imported back into local storage;
+there is no account sync.
 
 ## Quote dataset
 
@@ -43,10 +44,13 @@ add/delete their own reminders without mutating the built-in dataset.
 
 ## Weather data
 
-Open-Meteo responses are transient network data. A recent snapshot may be cached
-for offline display, but it should not be treated as authoritative after it
-becomes stale. Manual latitude/longitude values are user data and remain on the
-device.
+Open-Meteo responses are transient network data, including precipitation
+probability, hourly temperature/probability arrays, UV index and air quality. A
+recent snapshot may be cached for offline display, but it should not be treated
+as authoritative after it becomes stale. Manual latitude/longitude values are
+user data and remain on the device. Sunrise/sunset and moon illumination are not
+network data: they are calculated locally from coordinates with `suncalc`;
+`tz-lookup` supplies the coordinate's IANA timezone for display.
 
 ## Data invariants
 

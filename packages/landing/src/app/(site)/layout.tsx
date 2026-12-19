@@ -10,20 +10,21 @@ const LOGO =
 const NAV_LINKS = [
   { label: 'Features', href: '#features' },
   { label: 'Setup', href: '#setup' },
+  { label: 'Downloads', href: '/downloads/' },
   { label: 'Calendar', href: '/calendar/' },
 ];
 
 const SiteLayout: FC<{ children: ReactNode }> = ({ children }) => (
   <>
     <Navbar
-      name="open.tear.off.calendar"
+      name="Tear-off Calendar"
       logoSrc={LOGO}
       links={NAV_LINKS}
       githubUrl={GITHUB}
     />
     {children}
     <Footer
-      name="open.tear.off.calendar"
+      name="Tear-off Calendar"
       tagline="Old phone, new calendar · MIT"
       githubUrl={GITHUB}
     />

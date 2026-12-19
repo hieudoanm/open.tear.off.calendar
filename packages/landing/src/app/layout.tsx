@@ -31,7 +31,7 @@ const notoSansTC = Noto_Sans_TC({
   variable: '--font-noto-sans-tc',
 });
 
-const themeInit = `(function(){try{var t=localStorage.getItem('tearoff-theme');if(!t){t='tearoff-light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
+const themeInit = `(function(){try{var d=document.documentElement;var t=localStorage.getItem('tearoff-theme')||'tearoff-light';d.setAttribute('data-theme',t);}catch(e){}})();`;
 
 const BASE =
   process.env.NODE_ENV === 'production' && process.env.TAURI_BUILD !== '1'

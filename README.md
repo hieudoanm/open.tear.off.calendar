@@ -10,27 +10,56 @@ Turn an old phone or tablet into an always-on vertical tear-off calendar. The
 application presents one compact sheet per day, tears it away at local midnight,
 and keeps working offline after the first online visit.
 
-![Open Tear-Off Calendar](assets/branding/png/og.png)
+![Tear-off Calendar midnight tear-off animation](assets/demo/tear-off.gif)
 
 **Web app:** <https://hieudoanm.github.io/open.tear.off.calendar/calendar/>
 
 ## Features
 
 - **One-screen calendar** — `/calendar/` fills the viewport without scrolling;
-  the primary content follows a vertical 9:16 measure.
+  the primary content is capped at a readable narrow measure.
 - **Midnight tear animation** — a timer targets exact local midnight and tears
   the outgoing sheet away as the new day appears.
 - **Offline-first** — service-worker caching, local events, local lunar/date
   calculation and bundled quotes; weather degrades to cache or a clear network
   state.
-- **Lunar calendar context** — lunar date, zodiac, Gan-Zhi, festivals and solar
-  terms calculated on device.
-- **Events** — built-in annual birthdays/holidays plus local add/delete events
-  with an empty state and no account or backend requirement.
+- **Lunar calendar context** — lunar date, zodiac, year/month/day Gan-Zhi, day
+  officer (值神), daily suitable/avoid activities (宜忌), lunar festivals,
+  religious observances, auspicious hours and exact solar-term times calculated
+  on device.
+- **Daily context** — sunrise/sunset, solar noon, golden hour, moon phase and
+  moonrise/moonset, live sun-position compass, ISO week, day-of-year, year
+  progress, mini month navigation, selectable featured countdowns, next
+  solar-term countdown and zodiac-year countdown.
+- **Almanac content** — 260+ "on this day" historical events, a daily word or
+  idiom (Vietnamese tục ngữ included), seasonal produce by month and bundled
+  daily quotes extendable with custom entries.
+- **Events** — built-in annual birthdays/holidays with age and anniversary
+  calculations, local add/delete events with multi-day spans and "day X of Y"
+  tracking, tomorrow preview, multiple pinned countdowns, ICS import/export with
+  recurring-event (RRULE) expansion and optional browser event notifications.
+- **Regional public holidays** — legal holidays for Vietnam, the United States,
+  Germany, France, Italy, Japan and Korea, including Easter-dependent,
+  floating-weekday and Happy Monday calculations.
+- **Backup and restore** — full settings, events, location and accent export as
+  a single JSON file with one-click re-import.
 - **Coordinate weather** — Open-Meteo by manual latitude/longitude or optional
-  browser geolocation.
+  browser geolocation, including precipitation probability, hourly sparkline, UV
+  index and air quality.
 - **Multilingual** — English, Vietnamese, German, French, Italian, Korean,
   Japanese, Simplified Chinese and Traditional Chinese.
+- **Accent schemes** — monochrome by default, with optional red, blue or green
+  accents configured alongside language in the Settings tab.
+- **Device state** — battery level/charging state, configurable night dimming on
+  a fixed schedule or following local sunrise/sunset, optional one-pixel burn-in
+  protection and keep-screen-on wake lock for long-running displays.
+- **Sound** — paper-tear sound at the midnight tear and an optional hourly
+  chime, both off by default and using WebAudio after first interaction.
+- **Landscape layout** — side-by-side composition when the viewport is wider
+  than tall, for wall-mounted tablets.
+- **Display modes** — tear-off sheet or big-clock face, adjustable text size for
+  distance viewing, local photo-slideshow backdrop and a print stylesheet for
+  the daily sheet.
 - **Mobile shell** — Tauri Android/iOS artifacts built in CI.
 
 ## Repository layout

@@ -8,7 +8,9 @@ live in `assets/branding/png/`; do not edit PNGs directly.
 ```bash
 ./assets/svg-to-png.sh   # regenerate PNG outputs (requires rsvg-convert)
 ./assets/sync-assets.sh  # copy web icons into packages/landing/public
-make assets              # run both commands
+./assets/mp4-to-gif.sh   # convert videos to optimized GIFs (requires ffmpeg)
+make assets              # run both branding commands
+make demo-gif            # regenerate demo/tear-off.gif from demo/tear-off.mp4
 ```
 
 ## Conventions

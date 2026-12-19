@@ -9,8 +9,8 @@ Next.js 16 + Tailwind CSS v4 + DaisyUI 5 static site.
   route
 - `packages/landing/src/components/molecules/CalendarExperience.tsx` — live
   calendar, midnight tear scheduling, modal shell
-- `packages/landing/src/components/molecules/TearOffSheet.tsx` — physical 9:16
-  sheet presentation
+- `packages/landing/src/components/molecules/TearOffSheet.tsx` — physical
+  tear-off sheet presentation
 - `packages/landing/src/lib/calendar.ts` — lunar/date/weather/background
   utilities
 - `packages/landing/src/lib/use-weather.ts` — Open-Meteo loading and cache
@@ -51,12 +51,12 @@ make verify
 - Follow the AI unslop rules: no filler badges, no decorative labels, icons from
   `react-icons/pi`, tabular numerals, obvious primary CTA, loading states and
   purposeful animation only.
-- Use the monochrome landing system learned from `open.deck`: black/white
-  surfaces, flat design, fully rounded buttons and colour only for semantic
-  states such as warning/error.
+- Use the monochrome-first landing system learned from `open.deck`: black/white
+  surfaces, flat design, fully rounded buttons and optional user-selectable
+  red/blue/green accents. Accent colour is interactive chrome, not a status
+  signal.
 - The calendar route fills the viewport edge-to-edge; `.calendar-content-size`
-  is the centered content column whose width is limited to the 9:16 ratio
-  (`min(100%, 56.25vh/dvh)`).
+  is the centered content column capped at a readable `30rem` maximum width.
 - Do not use CSS gradients. The dynamic backdrop uses monochrome flat generated
   SVG artwork plus a grayscale seeded image layer.
 - Preserve offline-first behavior. Lunar dates and events are local; weather

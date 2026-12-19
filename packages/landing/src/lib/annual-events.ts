@@ -16,3 +16,26 @@ export const annualEventMeta = (event: AnnualEvent): string =>
   ]
     .filter(Boolean)
     .join(' · ');
+
+export const annualEventYearsSince = (
+  event: AnnualEvent,
+  date: Date
+): number | null =>
+  event.year > 1 && event.year <= date.getFullYear()
+    ? date.getFullYear() - event.year
+    : null;
+
+export const annualEventIsBirthday = (event: AnnualEvent): boolean =>
+  event.type === 'birthday' || event.type === 'baptism';
+
+export const annualEventAgeLabel = (
+  event: AnnualEvent,
+  date: Date
+): number | null =>
+  annualEventIsBirthday(event) ? annualEventYearsSince(event, date) : null;
+
+export const annualEventAnniversary = (
+  event: AnnualEvent,
+  date: Date
+): number | null =>
+  annualEventIsBirthday(event) ? null : annualEventYearsSince(event, date);
