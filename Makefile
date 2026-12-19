@@ -1,0 +1,39 @@
+.PHONY: dev build test lint typecheck format assets mobile-ios mobile-android verify
+
+dev: ## Start the Next.js development server
+	pnpm dev
+
+build: ## Build all workspace packages
+	pnpm build
+
+test: ## Run workspace tests
+	pnpm test
+
+lint: ## Lint workspace packages and the Tauri Rust shell
+	pnpm lint
+	cd packages/landing/src-tauri && cargo clippy --all-targets -- -D warnings
+
+typecheck: ## Type-check workspace packages
+	pnpm typecheck
+
+format: ## Format workspace files and Rust sources
+	pnpm format
+	cd packages/landing/src-tauri && cargo fmt
+
+assets: ## Regenerate and sync branding assets
+	./assets/svg-to-png.sh
+	./assets/sync-assets.sh
+
+mobile-ios: ## Build an unsigned local iOS archive
+	pnpm --filter @open-tear-off-calendar/landing exec tauri ios build --ci --debug --no-sign --archive-only
+
+mobile-android: ## Build a local debug Android APK (requires SDK/NDK)
+	pnpm --filter @open-tear-off-calendar/landing exec tauri android build --debug --apk --target aarch64
+
+verify: ## Run the main local verification gate
+	pnpm --filter @open-tear-off-calendar/landing format:check
+	pnpm lint
+	pnpm typecheck
+	pnpm test
+	pnpm build
+	cd packages/landing/src-tauri && cargo fmt --check && cargo clippy --all-targets -- -D warnings

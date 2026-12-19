@@ -1,0 +1,14 @@
+.DS_Store
+node_modules/
+.turbo/
+.next/
+out/
+dist/
+coverage/
+*.tsbuildinfo
+.env*
+!.env.example
+.venv/
+__pycache__/
+target/
+packages/landing/src-tauri/gen/

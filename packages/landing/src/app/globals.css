@@ -1,0 +1,162 @@
+@import 'tailwindcss';
+
+@plugin 'daisyui' {
+  themes:
+    tearoff-light --default,
+    tearoff-dark;
+}
+
+@plugin 'daisyui/theme' {
+  name: 'tearoff-light';
+  default: true;
+  prefersdark: false;
+  color-scheme: 'light';
+  --color-base-100: oklch(1 0 0);
+  --color-base-200: oklch(0.97 0 0);
+  --color-base-300: oklch(0.92 0 0);
+  --color-base-content: oklch(0.15 0 0);
+  --color-primary: oklch(0.15 0 0);
+  --color-primary-content: oklch(0.98 0 0);
+  --color-secondary: oklch(0.4 0 0);
+  --color-secondary-content: oklch(0.98 0 0);
+  --color-accent: oklch(0.15 0 0);
+  --color-accent-content: oklch(0.98 0 0);
+  --color-neutral: oklch(0.4 0 0);
+  --color-neutral-content: oklch(0.98 0 0);
+  --color-info: oklch(0.45 0 0);
+  --color-info-content: oklch(0.98 0 0);
+  --color-success: oklch(0.5 0 0);
+  --color-success-content: oklch(0.98 0 0);
+  --color-warning: oklch(0.55 0.12 75);
+  --color-warning-content: oklch(0.98 0 0);
+  --color-error: oklch(0.55 0.18 25);
+  --color-error-content: oklch(0.98 0 0);
+  --radius-selector: 9999px;
+  --radius-field: 0.25rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@plugin 'daisyui/theme' {
+  name: 'tearoff-dark';
+  default: false;
+  prefersdark: true;
+  color-scheme: 'dark';
+  --color-base-100: oklch(0.14 0 0);
+  --color-base-200: oklch(0.18 0 0);
+  --color-base-300: oklch(0.24 0 0);
+  --color-base-content: oklch(0.95 0 0);
+  --color-primary: oklch(0.95 0 0);
+  --color-primary-content: oklch(0.12 0 0);
+  --color-secondary: oklch(0.7 0 0);
+  --color-secondary-content: oklch(0.12 0 0);
+  --color-accent: oklch(0.95 0 0);
+  --color-accent-content: oklch(0.12 0 0);
+  --color-neutral: oklch(0.7 0 0);
+  --color-neutral-content: oklch(0.12 0 0);
+  --color-info: oklch(0.7 0 0);
+  --color-info-content: oklch(0.12 0 0);
+  --color-success: oklch(0.7 0 0);
+  --color-success-content: oklch(0.12 0 0);
+  --color-warning: oklch(0.75 0.12 75);
+  --color-warning-content: oklch(0.12 0 0);
+  --color-error: oklch(0.7 0.15 25);
+  --color-error-content: oklch(0.12 0 0);
+  --radius-selector: 9999px;
+  --radius-field: 0.25rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+[data-theme='tearoff-dark'] .theme-icon-moon,
+[data-theme='tearoff-light'] .theme-icon-sun {
+  display: none;
+}
+
+.btn {
+  border-radius: 9999px;
+  box-shadow: none;
+}
+
+body {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  font-family:
+    var(--font-noto-sans), var(--font-noto-sans-sc), var(--font-noto-sans-tc),
+    var(--font-noto-sans-jp), var(--font-noto-sans-kr), sans-serif;
+}
+
+:lang(ko) body {
+  font-family:
+    var(--font-noto-sans), var(--font-noto-sans-kr), var(--font-noto-sans-sc),
+    sans-serif;
+}
+
+:lang(ja) body {
+  font-family:
+    var(--font-noto-sans), var(--font-noto-sans-jp), var(--font-noto-sans-sc),
+    sans-serif;
+}
+
+:lang(zh-TW) body {
+  font-family:
+    var(--font-noto-sans), var(--font-noto-sans-tc), var(--font-noto-sans-sc),
+    sans-serif;
+}
+
+main {
+  flex: 1;
+}
+
+@keyframes tear-off {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) skewX(0deg);
+  }
+
+  16% {
+    opacity: 1;
+    transform: translate3d(-0.5%, 1.3%, 0) rotate(-1.5deg) skewX(-1deg);
+  }
+
+  48% {
+    opacity: 1;
+    transform: translate3d(5%, 16%, 0) rotate(7deg) skewX(2deg);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(34%, 112%, 0) rotate(19deg) skewX(5deg);
+  }
+}
+
+.tear-off-animation {
+  animation: tear-off 1.4s cubic-bezier(0.28, 0.72, 0.32, 1) forwards;
+  transform-origin: 11% 7%;
+  will-change: opacity, transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tear-off-animation {
+    animation-duration: 1ms;
+  }
+}
+
+.calendar-content-size {
+  width: min(100%, 56.25vh);
+}
+
+@supports (height: 100dvh) {
+  .calendar-content-size {
+    width: min(100%, 56.25dvh);
+  }
+}

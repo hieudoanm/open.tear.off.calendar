@@ -1,0 +1,18 @@
+# Open Tear-Off Calendar
+
+> Offline-first vertical tear-off calendar for retired phones and tablets, with
+> lunar dates, local events, coordinate weather, multilingual text and Tauri
+> mobile shells.
+
+- Repository: https://github.com/hieudoanm/open.tear.off.calendar
+- Site: https://hieudoanm.github.io/open.tear.off.calendar/
+- Calendar: https://hieudoanm.github.io/open.tear.off.calendar/calendar/
+- Documentation: https://github.com/hieudoanm/open.tear.off.calendar/tree/master/docs
+
+## Key documentation
+
+- [Overview](https://github.com/hieudoanm/open.tear.off.calendar/blob/master/docs/00-overview.md)
+- [Requirements](https://github.com/hieudoanm/open.tear.off.calendar/blob/master/docs/01-requirements.md)
+- [Architecture](https://github.com/hieudoanm/open.tear.off.calendar/blob/master/docs/04-architecture.md)
+- [Mobile](https://github.com/hieudoanm/open.tear.off.calendar/blob/master/docs/08-mobile.md)
+- [Operations](https://github.com/hieudoanm/open.tear.off.calendar/blob/master/docs/12-operations.md)

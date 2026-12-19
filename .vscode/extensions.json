@@ -1,0 +1,16 @@
+{
+  "recommendations": [
+    "charliermarsh.ruff",
+    "csstools.postcss",
+    "DavidAnson.vscode-markdownlint",
+    "dbaeumer.vscode-eslint",
+    "EditorConfig.EditorConfig",
+    "esbenp.prettier-vscode",
+    "GitHub.vscode-pull-request-github",
+    "ms-python.python",
+    "redhat.vscode-yaml",
+    "rust-lang.rust-analyzer",
+    "tauri-apps.tauri-vscode",
+    "yzhang.markdown-all-in-one"
+  ]
+}

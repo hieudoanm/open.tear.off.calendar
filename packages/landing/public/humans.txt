@@ -1,0 +1,8 @@
+/* TEAM */
+  Developer: Hieu Doan
+  Site: https://hieudoanm.github.io/open.tear.off.calendar/
+
+/* THANKS */
+  Open-Meteo — weather data
+  lunar-typescript — lunar calendar calculations
+  Motivational Spark API — source quote dataset

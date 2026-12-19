@@ -1,0 +1,16 @@
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.icns binary
+*.woff2 binary
+*.apk binary
+*.ipa binary
+*.xcarchive binary
+
+pnpm-lock.yaml linguist-generated=true
+packages/landing/src-tauri/Cargo.lock linguist-generated=true
+packages/data/quotes.json linguist-generated=true
