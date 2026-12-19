@@ -114,8 +114,43 @@ const EventsPanel: FC<EventsPanelProps> = ({
   const [time, setTime] = useState('09:00');
   const [endDate, setEndDate] = useState('');
   const [importError, setImportError] = useState(false);
-  const todayEvents = events.filter((event) => event.date === todayKey);
-  const upcomingEvents = events
+  const [pendingDelete, setPendingDelete] = useState<{
+    event: CalendarEvent;
+    timeoutId: number;
+  } | null>(null);
+
+  const commitPendingDelete = (pending: {
+    event: CalendarEvent;
+    timeoutId: number;
+  }) => {
+    window.clearTimeout(pending.timeoutId);
+    onDelete(pending.event.id);
+  };
+
+  const requestDelete = (id: string) => {
+    const target = events.find((candidate) => candidate.id === id);
+    if (!target) return;
+    if (pendingDelete) commitPendingDelete(pendingDelete);
+    const timeoutId = window.setTimeout(() => {
+      setPendingDelete((current) => {
+        if (current?.event.id === target.id) onDelete(target.id);
+        return null;
+      });
+    }, 6000);
+    setPendingDelete({ event: target, timeoutId });
+  };
+
+  const undoDelete = () => {
+    if (!pendingDelete) return;
+    window.clearTimeout(pendingDelete.timeoutId);
+    setPendingDelete(null);
+  };
+
+  const visibleEvents = pendingDelete
+    ? events.filter((event) => event.id !== pendingDelete.event.id)
+    : events;
+  const todayEvents = visibleEvents.filter((event) => event.date === todayKey);
+  const upcomingEvents = visibleEvents
     .filter((event) => event.date > todayKey)
     .slice(0, 5);
 
@@ -253,7 +288,7 @@ const EventsPanel: FC<EventsPanelProps> = ({
                 <EventRow
                   key={event.id}
                   event={event}
-                  onDelete={onDelete}
+                  onDelete={requestDelete}
                   deleteLabel={messages.deleteEvent}
                   todayKey={todayKey}
                   dayOfSpanLabel={(day, total) =>
@@ -277,7 +312,7 @@ const EventsPanel: FC<EventsPanelProps> = ({
                 <EventRow
                   key={event.id}
                   event={event}
-                  onDelete={onDelete}
+                  onDelete={requestDelete}
                   deleteLabel={messages.deleteEvent}
                   todayKey={todayKey}
                   dayOfSpanLabel={(day, total) =>
@@ -336,6 +371,21 @@ const EventsPanel: FC<EventsPanelProps> = ({
           </button>
         </form>
       </div>
+      {pendingDelete ? (
+        <div className="toast toast-center sticky bottom-2 z-20">
+          <div className="alert alert-neutral flex items-center gap-3 shadow-lg">
+            <span className="text-sm">
+              {messages.eventDeleted}: {pendingDelete.event.title}
+            </span>
+            <button
+              type="button"
+              className="btn btn-sm btn-outline"
+              onClick={undoDelete}>
+              {messages.undo}
+            </button>
+          </div>
+        </div>
+      ) : null}
     </section>
   );
 };

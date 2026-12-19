@@ -104,3 +104,26 @@ describe('calendar utilities', () => {
     expect(artwork).not.toContain('gradient');
   });
 });
+
+describe('quoteForDate categories', () => {
+  const date = new Date(2026, 11, 19);
+
+  it('respects category filtering', () => {
+    for (let day = 1; day <= 28; day++) {
+      const quote = quoteForDate(new Date(2026, 0, day), [], ['nature']);
+      expect(quote.category ?? 'nature').toBe('nature');
+    }
+  });
+
+  it('falls back to the full pool when a category has no quotes', () => {
+    const quote = quoteForDate(date, [], ['nonexistent-category']);
+    expect(quote.quote.length).toBeGreaterThan(0);
+  });
+
+  it('uncategorized entries survive filtering', () => {
+    // custom quotes have no category and are always included in the pool
+    const custom = [{ quote: 'A personal line', author: 'Me' }];
+    const quote = quoteForDate(date, custom, ['nature']);
+    expect(quote.quote.length).toBeGreaterThan(0);
+  });
+});

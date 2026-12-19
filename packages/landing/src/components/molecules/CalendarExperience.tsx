@@ -8,6 +8,7 @@ import DynamicBackground from '@/components/molecules/DynamicBackground';
 import EventsPanel from '@/components/molecules/EventsPanel';
 import SettingsPanel from '@/components/molecules/SettingsPanel';
 import TearOffSheet from '@/components/molecules/TearOffSheet';
+import WeekStrip from '@/components/molecules/WeekStrip';
 import WeatherPanel from '@/components/molecules/WeatherPanel';
 import { annualEventsForDate } from '@/lib/annual-events';
 import { annualEvents } from '@/data/events';
@@ -46,6 +47,11 @@ import {
 import { publicHolidaysFor } from '@/data/public-holidays';
 import type { HolidayRegion } from '@/data/public-holidays';
 import { playChime, playTearSound, primeAudio } from '@/lib/sounds';
+import {
+  notificationPermissionGranted,
+  requestNotificationPermission,
+  sendEventNotification,
+} from '@/lib/notify';
 import type { CalendarPreferences } from '@/lib/preferences';
 import {
   DEFAULT_PREFERENCES,
@@ -139,6 +145,88 @@ const readStoredAccentScheme = (): AccentScheme => {
   return 'mono';
 };
 
+type UrlConfig = {
+  location?: LocationSetting;
+  locale?: Locale;
+  accent?: AccentScheme;
+  preferences: Partial<CalendarPreferences>;
+};
+
+const readUrlConfig = (): UrlConfig => {
+  const config: UrlConfig = { preferences: {} };
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if ([...params.keys()].length === 0) return config;
+    const lat = Number(params.get('lat'));
+    const lng = Number(params.get('lng'));
+    if (
+      params.has('lat') &&
+      params.has('lng') &&
+      Number.isFinite(lat) &&
+      Number.isFinite(lng) &&
+      lat >= -90 &&
+      lat <= 90 &&
+      lng >= -180 &&
+      lng <= 180
+    ) {
+      config.location = {
+        lat: roundCoordinate(lat),
+        lng: roundCoordinate(lng),
+        label: params.get('label') ?? 'URL location',
+      };
+    }
+    const paramLocale = params.get('locale');
+    if (paramLocale && isLocale(paramLocale)) config.locale = paramLocale;
+    const paramAccent = params.get('accent');
+    if (paramAccent && isAccentScheme(paramAccent)) config.accent = paramAccent;
+    const region = params.get('region');
+    if (region) config.preferences.region = region;
+    const mode = params.get('mode');
+    if (mode === 'sheet' || mode === 'clock' || mode === 'week') {
+      config.preferences.displayMode = mode;
+    }
+    const font = params.get('font');
+    if (
+      font === 'classic' ||
+      font === 'sans' ||
+      font === 'serif' ||
+      font === 'handwriting'
+    ) {
+      config.preferences.sheetFont = font;
+    }
+    const tear = params.get('tear');
+    if (
+      tear === 'tear' ||
+      tear === 'fade' ||
+      tear === 'slide' ||
+      tear === 'random'
+    ) {
+      config.preferences.tearStyle = tear;
+    }
+    const scale = params.get('scale');
+    if (scale === 'normal' || scale === 'large' || scale === 'largest') {
+      config.preferences.textScale = scale;
+    }
+    const secondary = params.get('secondary');
+    if (secondary) config.preferences.secondaryLocale = secondary;
+    const dimming = params.get('dimming');
+    if (dimming === 'sunset' || dimming === 'schedule') {
+      config.preferences.nightDimmingEnabled = true;
+      config.preferences.nightDimmingMode = dimming;
+    } else if (dimming === 'off') {
+      config.preferences.nightDimmingEnabled = false;
+    }
+    if (params.get('slideshow') === 'on') {
+      config.preferences.slideshowEnabled = true;
+    }
+    if (params.get('slideshow') === 'off') {
+      config.preferences.slideshowEnabled = false;
+    }
+    if (params.get('wakeLock') === 'on') config.preferences.keepScreenOn = true;
+  } catch {}
+  return config;
+};
+
 const sortEvents = (events: CalendarEvent[]): CalendarEvent[] =>
   [...events].sort((a, b) =>
     `${a.date}T${a.time}`.localeCompare(`${b.date}T${b.time}`)
@@ -158,16 +246,24 @@ const CalendarExperience: FC = () => {
     typeof window === 'undefined' ? [] : sortEvents(readStoredEvents())
   );
   const [location, setLocation] = useState<LocationSetting>(() =>
-    typeof window === 'undefined' ? DEFAULT_LOCATION : readStoredLocation()
+    typeof window === 'undefined'
+      ? DEFAULT_LOCATION
+      : (readUrlConfig().location ?? readStoredLocation())
   );
   const [locale, setLocale] = useState<Locale>(() =>
-    typeof window === 'undefined' ? 'en' : readStoredLocale()
+    typeof window === 'undefined'
+      ? 'en'
+      : (readUrlConfig().locale ?? readStoredLocale())
   );
   const [accentScheme, setAccentScheme] = useState<AccentScheme>(() =>
-    typeof window === 'undefined' ? 'mono' : readStoredAccentScheme()
+    typeof window === 'undefined'
+      ? 'mono'
+      : (readUrlConfig().accent ?? readStoredAccentScheme())
   );
   const [preferences, setPreferences] = useState<CalendarPreferences>(() =>
-    typeof window === 'undefined' ? DEFAULT_PREFERENCES : readPreferences()
+    typeof window === 'undefined'
+      ? DEFAULT_PREFERENCES
+      : { ...readPreferences(), ...readUrlConfig().preferences }
   );
   const [photoKeys, setPhotoKeys] = useState<IDBValidKey[]>([]);
   const [photosVersion, setPhotosVersion] = useState(0);
@@ -293,14 +389,9 @@ const CalendarExperience: FC = () => {
   }, [locale, ready]);
 
   useEffect(() => {
-    if (
-      !ready ||
-      !preferences.notificationsEnabled ||
-      !('Notification' in window) ||
-      Notification.permission !== 'granted'
-    ) {
-      return;
-    }
+    if (!ready || !preferences.notificationsEnabled) return;
+    let cancelled = false;
+    let interval = 0;
 
     const notifyDueEvents = () => {
       const current = new Date();
@@ -317,17 +408,24 @@ const CalendarExperience: FC = () => {
         try {
           if (localStorage.getItem(notificationKey)) continue;
           localStorage.setItem(notificationKey, '1');
-          new Notification(event.title, {
-            body: `${event.date} · ${event.time}`,
-            tag: event.id,
-          });
+          sendEventNotification(
+            event.title,
+            `${event.date} · ${event.time}`,
+            event.id
+          );
         } catch {}
       }
     };
 
-    notifyDueEvents();
-    const interval = window.setInterval(notifyDueEvents, 30_000);
-    return () => window.clearInterval(interval);
+    void notificationPermissionGranted().then((granted) => {
+      if (cancelled || !granted) return;
+      notifyDueEvents();
+      interval = window.setInterval(notifyDueEvents, 30_000);
+    });
+    return () => {
+      cancelled = true;
+      if (interval) window.clearInterval(interval);
+    };
   }, [events, preferences.notificationsEnabled, ready]);
 
   useEffect(() => {
@@ -442,19 +540,15 @@ const CalendarExperience: FC = () => {
 
   const updatePreferences = useCallback(
     (patch: Partial<CalendarPreferences>) => {
-      if (patch.notificationsEnabled && 'Notification' in window) {
-        if (Notification.permission === 'default') {
-          void Notification.requestPermission().then((permission) => {
+      if (patch.notificationsEnabled) {
+        void requestNotificationPermission().then((granted) => {
+          if (!granted) {
             setPreferences((current) => ({
               ...current,
-              notificationsEnabled: permission === 'granted',
+              notificationsEnabled: false,
             }));
-          });
-        } else if (Notification.permission !== 'granted') {
-          patch = { ...patch, notificationsEnabled: false };
-        }
-      } else if (patch.notificationsEnabled) {
-        patch = { ...patch, notificationsEnabled: false };
+          }
+        });
       }
       setPreferences((current) => ({ ...current, ...patch }));
     },
@@ -686,10 +780,36 @@ const CalendarExperience: FC = () => {
     now ?? displayedDate,
     preferences.burnInProtection
   );
+  const resolvedTearStyle = useMemo((): 'tear' | 'fade' | 'slide' => {
+    if (preferences.tearStyle !== 'random') return preferences.tearStyle;
+    let hash = 0;
+    for (const char of visibleDateKey) {
+      hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
+    }
+    return (['tear', 'fade', 'slide'] as const)[hash % 3];
+  }, [preferences.tearStyle, visibleDateKey]);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const handleTouchStart = useCallback((event: React.TouchEvent) => {
+    const touch = event.touches[0];
+    touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+  }, []);
+  const handleTouchEnd = useCallback(
+    (event: React.TouchEvent) => {
+      const start = touchStartRef.current;
+      touchStartRef.current = null;
+      if (!start || detailsOpen) return;
+      const touch = event.changedTouches[0];
+      const dx = touch.clientX - start.x;
+      const dy = touch.clientY - start.y;
+      if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      shiftDay(dx < 0 ? 1 : -1);
+    },
+    [detailsOpen, shiftDay]
+  );
 
   return (
     <div
-      data-accent={accentScheme}
+      data-accent={ready ? accentScheme : 'mono'}
       className="h-screen overflow-hidden bg-neutral-950 supports-[height:100dvh]:h-dvh">
       <section className="relative flex h-full flex-col overflow-hidden">
         {ready ? (
@@ -704,6 +824,8 @@ const CalendarExperience: FC = () => {
 
         <div
           className="print-sheet-area relative z-10 flex min-h-0 flex-1 transition-transform duration-700 ease-linear"
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
           style={
             {
               transform: `translate(${displayOffset.x}px, ${displayOffset.y}px)`,
@@ -715,11 +837,34 @@ const CalendarExperience: FC = () => {
                     : 1,
             } as React.CSSProperties
           }>
-          {ready ? (
+          {ready && preferences.displayMode === 'week' ? (
+            <WeekStrip
+              date={visibleDate}
+              today={displayedDate}
+              events={events}
+              locale={locale}
+              messages={messages}
+              timeLabel={
+                now ? formatTime(now, locale) : messages.loadingLocalTime
+              }
+              isOffline={!isOnline}
+              onSelectDate={(day) =>
+                setViewOverride(
+                  dateKey(day) === dateKey(displayedDate) ? null : day
+                )
+              }
+              onPreviousDay={() => shiftDay(-7)}
+              onNextDay={() => shiftDay(7)}
+              onToday={goToToday}
+              onDetails={() => setDetailsOpen(true)}
+              isToday={isToday}
+            />
+          ) : ready ? (
             <TearOffSheet
               date={visibleDate}
               lunar={lunar}
               tearFrom={isToday ? tearFrom : null}
+              tearStyle={resolvedTearStyle}
               eventCount={visibleEvents.length + visibleAnnualEvents.length}
               firstEventTitle={
                 visibleEvents[0]?.title ?? visibleAnnualEvents[0]?.title
@@ -736,8 +881,20 @@ const CalendarExperience: FC = () => {
                   : undefined
               }
               customQuotes={customQuotes}
-              displayMode={preferences.displayMode}
+              displayMode={
+                preferences.displayMode === 'week'
+                  ? 'sheet'
+                  : preferences.displayMode
+              }
               holidays={holidays}
+              sheetFont={preferences.sheetFont}
+              secondaryLocale={preferences.secondaryLocale}
+              quoteCategories={preferences.quoteCategories}
+              clockCountdownSummary={
+                featuredCountdown
+                  ? `${featuredCountdown.title} · ${formatCountdown(messages, featuredCountdown)}`
+                  : undefined
+              }
               dayMetricsSummary={`W${isoWeek.week} · ${progress.dayOfYear}/${progress.daysInYear}`}
               timeLabel={
                 now ? formatTime(now, locale) : messages.loadingLocalTime

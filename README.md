@@ -57,10 +57,20 @@ and keeps working offline after the first online visit.
   chime, both off by default and using WebAudio after first interaction.
 - **Landscape layout** — side-by-side composition when the viewport is wider
   than tall, for wall-mounted tablets.
-- **Display modes** — tear-off sheet or big-clock face, adjustable text size for
-  distance viewing, local photo-slideshow backdrop and a print stylesheet for
-  the daily sheet.
-- **Mobile shell** — Tauri Android/iOS artifacts built in CI.
+- **Display modes** — tear-off sheet, big-clock face with countdown line or a
+  seven-day week strip, adjustable text size for distance viewing, local
+  photo-slideshow backdrop and a print stylesheet for the daily sheet.
+- **Sheet personality** — classic tear, gentle fade or slide-away midnight
+  animations (or randomized), serif/sans/handwriting sheet typography, curated
+  quote categories, an optional secondary-language date line and swipe
+  navigation on touch devices.
+- **URL configuration** — `?lat=…&lng=…&locale=…&accent=…&region=…&mode=…`
+  configures a device on first visit, ideal for wall-mounted panels set up by
+  bookmark.
+- **Forgiving events** — deleting an event shows an undo toast for six seconds
+  before it is committed.
+- **Mobile shell** — Tauri Android/iOS artifacts built in CI, using native
+  notifications for event reminders when running inside the shell.
 
 ## Repository layout
 

@@ -10,7 +10,20 @@ import type { Messages } from '@/lib/i18n';
 export type Quote = {
   author: string;
   quote: string;
+  category?: string;
 };
+
+export const QUOTE_CATEGORIES = [
+  'wisdom',
+  'life',
+  'motivation',
+  'success',
+  'courage',
+  'happiness',
+  'love',
+  'nature',
+  'art',
+] as const;
 
 const QUOTES = quotesData as Quote[];
 
@@ -254,11 +267,22 @@ export const getLunarInfo = (date: Date): LunarInfo => {
   };
 };
 
-export const quoteForDate = (date: Date, customQuotes: Quote[] = []): Quote => {
+export const quoteForDate = (
+  date: Date,
+  customQuotes: Quote[] = [],
+  enabledCategories: string[] = []
+): Quote => {
   const key = dateKey(date);
   let hash = 0;
   for (const char of key) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
-  const pool = [...QUOTES, ...customQuotes];
+  const base =
+    enabledCategories.length === 0
+      ? QUOTES
+      : QUOTES.filter(
+          (entry) =>
+            !entry.category || enabledCategories.includes(entry.category)
+        );
+  const pool = [...(base.length > 0 ? base : QUOTES), ...customQuotes];
   return pool[hash % pool.length];
 };
 
