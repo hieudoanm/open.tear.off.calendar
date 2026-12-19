@@ -2,5 +2,5 @@
 name = "open-tear-off-calendar-data"
 version = "0.1.0"
 description = "Data update utilities for Open Tear-Off Calendar"
-requires-python = ">=3.13"
+requires-python = "==3.15.3"
 dependencies = []
