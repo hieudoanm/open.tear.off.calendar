@@ -228,8 +228,8 @@ importers:
         specifier: 5.7.0
         version: 5.7.0(react@19.3.1)
       suncalc:
-        specifier: 1.9.0
-        version: 1.9.0
+        specifier: 2.1.4
+        version: 2.1.4
       tz-lookup:
         specifier: 6.1.25
         version: 6.1.25
@@ -2749,8 +2749,8 @@ packages:
       babel-plugin-macros:
         optional: true
 
-  suncalc@1.9.0:
-    resolution: {integrity: sha512-vMJ8Byp1uIPoj+wb9c1AdK4jpkSKVAywgHX0lqY7zt6+EWRRC3Z+0Ucfjy/0yxTVO1hwwchZe4uoFNqrIC24+A==}
+  suncalc@2.1.4:
+    resolution: {integrity: sha512-V7oSdbSezigEpbqnNWKujDlZaE/QA/0w5IbP/vXX+eIF+EtiE8e9BkSapsOFZc84jJkI3QlklYTWtMqzj9tZQg==}
 
   supports-preserve-symlinks-flag@1.0.0:
     resolution: {integrity: sha512-ot0WnXS9fgdkgIcePe6RHNk1WA8+muPa6cSjeR3V8K27q9BB1rTE3R1p7Hv0z1ZyAc8s6Vvv8DIyWf681MAt0w==}
@@ -5466,7 +5466,7 @@ snapshots:
     optionalDependencies:
       '@babel/core': 7.29.21
 
-  suncalc@1.9.0: {}
+  suncalc@2.1.4: {}
 
   supports-preserve-symlinks-flag@1.0.0: {}
 
