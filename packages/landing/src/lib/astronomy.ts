@@ -38,26 +38,47 @@ export type MoonPhaseInfo = {
 const validDate = (date: Date): boolean =>
   date instanceof Date && !Number.isNaN(date.getTime());
 
+const timeZoneFor = (location: LocationSetting): string => {
+  try {
+    return tzLookup(location.lat, location.lng);
+  } catch {
+    return 'UTC';
+  }
+};
+
+export const utcOffsetMinutes = (timeZone: string, date: Date): number => {
+  try {
+    const utc = new Date(date.toLocaleString('en-US', { timeZone: 'UTC' }));
+    const zoned = new Date(date.toLocaleString('en-US', { timeZone }));
+    return Math.round((zoned.getTime() - utc.getTime()) / 60000);
+  } catch {
+    return 0;
+  }
+};
+
 export const sunTimesForDate = (
   date: Date,
   location: LocationSetting
 ): SunTimes => {
   const localNoon = new Date(date);
   localNoon.setHours(12, 0, 0, 0);
-  const times = getTimes(localNoon, location.lat, location.lng);
-  const sunrise = validDate(times.sunrise) ? times.sunrise : null;
-  const sunset = validDate(times.sunset) ? times.sunset : null;
-  let timeZone = 'UTC';
-  try {
-    timeZone = tzLookup(location.lat, location.lng);
-  } catch {}
+  const timeZone = timeZoneFor(location);
+  const offset = utcOffsetMinutes(timeZone, localNoon);
+  const times = getTimes(localNoon, location.lat, location.lng, 0, offset);
+  const sunrise =
+    times.sunrise && validDate(times.sunrise) ? times.sunrise : null;
+  const sunset = times.sunset && validDate(times.sunset) ? times.sunset : null;
 
   return {
     sunrise,
     sunset,
     solarNoon: validDate(times.solarNoon) ? times.solarNoon : null,
-    goldenHour: validDate(times.goldenHour) ? times.goldenHour : null,
-    goldenHourEnd: validDate(times.goldenHourEnd) ? times.goldenHourEnd : null,
+    goldenHour:
+      times.goldenHour && validDate(times.goldenHour) ? times.goldenHour : null,
+    goldenHourEnd:
+      times.goldenHourEnd && validDate(times.goldenHourEnd)
+        ? times.goldenHourEnd
+        : null,
     timeZone,
     daylightMinutes:
       sunrise && sunset
@@ -84,15 +105,17 @@ export const moonPhaseForDate = (
   const localNoon = new Date(date);
   localNoon.setHours(12, 0, 0, 0);
   const illumination = getMoonIllumination(localNoon);
-  const times = location
-    ? getMoonTimes(localNoon, location.lat, location.lng)
-    : null;
+  let times = null;
+  if (location) {
+    const offset = utcOffsetMinutes(timeZoneFor(location), localNoon);
+    times = getMoonTimes(localNoon, location.lat, location.lng, offset);
+  }
   return {
     key: phaseKey(illumination.phase),
     phase: illumination.phase,
     illumination: illumination.fraction,
-    moonrise: times && validDate(times.rise) ? times.rise : null,
-    moonset: times && validDate(times.set) ? times.set : null,
+    moonrise: times?.rise && validDate(times.rise) ? times.rise : null,
+    moonset: times?.set && validDate(times.set) ? times.set : null,
   };
 };
 
@@ -115,4 +138,4 @@ export const sunPositionNow = (
 };
 
 export const azimuthDegrees = (azimuth: number): number =>
-  ((azimuth * 180) / Math.PI + 180) % 360;
+  ((azimuth % 360) + 360) % 360;
