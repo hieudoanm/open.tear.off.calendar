@@ -78,7 +78,7 @@ const SunCompass: FC<{
   belowLabel: string;
 }> = ({ position, azimuthLabel, altitudeLabel, belowLabel }) => {
   const degrees = azimuthDegrees(position.azimuth);
-  const altitude = (position.altitude * 180) / Math.PI;
+  const altitude = position.altitude;
   return (
     <div className="border-base-300 mt-3 flex items-center gap-4 border p-3">
       <svg
