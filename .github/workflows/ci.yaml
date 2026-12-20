@@ -17,147 +17,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  mobile-android:
-    name: Mobile - Android APK
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7.0.1
-
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v6.1.1
-        with:
-          version: 12.30.1
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v7.2.0
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
-
-      - name: Set up JDK
-        uses: actions/setup-java@v6.3.0
-        with:
-          distribution: temurin
-          java-version: '25.0.5+100000002.0.LTS'
-
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v4.0.4
-
-      - name: Set NDK path
-        run: |
-          NDK_VERSION="$(printf '%s\n' "$ANDROID_HOME"/ndk/*/ | sed 's#/$##;s#.*/##' | sort -V | tail -1)"
-          test -n "$NDK_VERSION"
-          test -d "$ANDROID_HOME/ndk/$NDK_VERSION"
-          echo "NDK_HOME=$ANDROID_HOME/ndk/$NDK_VERSION" >> "$GITHUB_ENV"
-          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$NDK_VERSION" >> "$GITHUB_ENV"
-
-      - name: Install Rust
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: aarch64-linux-android
-
-      - name: Cache cargo
-        uses: Swatinem/rust-cache@v2.9.3
-        with:
-          workspaces: packages/landing/src-tauri
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Initialize Android project
-        working-directory: packages/landing
-        run: |
-          pnpm exec tauri android init --ci --skip-targets-install
-          node scripts/tauri-mobile-orient.mjs
-
-      - name: Build debug APK
-        working-directory: packages/landing
-        run: pnpm exec tauri android build --ci --debug --apk --target aarch64
-
-      - name: Stage APK
-        shell: bash
-        run: |
-          APK="$(find packages/landing/src-tauri/gen/android/app/build/outputs/apk -name '*.apk' | head -n 1)"
-          test -n "$APK"
-          cp "$APK" open-tear-off-calendar-android.apk
-
-      - name: Upload Android APK
-        uses: actions/upload-artifact@v7.0.2
-        with:
-          name: open-tear-off-calendar-android-apk
-          path: open-tear-off-calendar-android.apk
-          if-no-files-found: error
-          retention-days: 7
-
-  mobile-ios:
-    name: Mobile - iOS Archive
-    runs-on: macos-latest
-    timeout-minutes: 60
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7.0.1
-
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v6.1.1
-        with:
-          version: 12.30.1
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v7.2.0
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
-
-      - name: Install Rust
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: aarch64-apple-ios
-
-      - name: Cache cargo
-        uses: Swatinem/rust-cache@v2.9.3
-        with:
-          workspaces: packages/landing/src-tauri
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Initialize iOS project
-        working-directory: packages/landing
-        run: |
-          pnpm exec tauri ios init --ci --skip-targets-install
-          node scripts/tauri-mobile-orient.mjs
-
-      - name: Build unsigned iOS archive
-        working-directory: packages/landing
-        run: pnpm exec tauri ios build --ci --debug --no-sign --archive-only
-
-      - name: Package iOS archive
-        shell: bash
-        run: |
-          ARCHIVE="$(find packages/landing/src-tauri/gen/apple/build -maxdepth 1 -name '*.xcarchive' -print -quit)"
-          test -n "$ARCHIVE"
-          cd "$(dirname "$ARCHIVE")"
-          zip -qry "$GITHUB_WORKSPACE/open-tear-off-calendar-ios.xcarchive.zip" "$(basename "$ARCHIVE")"
-
-      - name: Upload iOS archive
-        uses: actions/upload-artifact@v7.0.2
-        with:
-          name: open-tear-off-calendar-ios-xcarchive
-          path: open-tear-off-calendar-ios.xcarchive.zip
-          if-no-files-found: error
-          retention-days: 7
-
   release:
     name: Release
-    needs:
-      - mobile-android
-      - mobile-ios
     if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     permissions:
@@ -167,18 +28,26 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
 
-      - name: Download Android APK
-        uses: actions/download-artifact@v8.0.2
-        with:
-          name: open-tear-off-calendar-android-apk
-          path: dist
-
-      - name: Download iOS archive
-        uses: actions/download-artifact@v8.0.2
-        with:
-          name: open-tear-off-calendar-ios-xcarchive
-          path: dist
-
+      - name: Download mobile artifacts (ci-mobile)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sha="${{ github.sha }}"
+          run_id=""
+          for i in $(seq 1 60); do
+            run_id=$(gh api "repos/${{ github.repository }}/actions/workflows/ci-mobile.yaml/runs?head_sha=${sha}&per_page=20" \
+              --jq '[.workflow_runs[] | select(.status == "completed" and .conclusion == "success")][0].id // empty' || true)
+            [ -n "$run_id" ] && break
+            sleep 30
+          done
+          if [ -z "$run_id" ]; then
+            echo "No successful ci-mobile run for ${sha}" >&2
+            exit 1
+          fi
+          gh api "repos/${{ github.repository }}/actions/runs/${run_id}/artifacts?per_page=100" \
+            --jq '.artifacts[].name' | while read -r name; do
+              case "$name" in open-tear-off-calendar-*) gh run download "${run_id}" --name "$name" --dir dist ;; esac
+            done
       - name: Delete existing latest release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
