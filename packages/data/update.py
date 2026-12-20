@@ -3,7 +3,7 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 
 API_URL = 'https://motivational-spark-api.vercel.app/api/quotes'
-OUTPUT_PATH = Path(__file__).with_name('quotes.json')
+OUTPUT_PATH = Path(__file__).resolve().parents[2] / 'libs' / 'calendar' / 'src' / 'quotes.json'
 
 
 def fetch_quotes() -> list[dict[str, str]]:

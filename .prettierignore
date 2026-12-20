@@ -8,5 +8,5 @@ build/
 out/
 next-env.d.ts
 *.tsbuildinfo
-packages/landing/src-tauri/gen/
-packages/landing/src-tauri/target/
+**/src-tauri/gen/
+**/src-tauri/target/

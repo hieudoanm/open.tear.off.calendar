@@ -11,16 +11,15 @@
 
 ## Important modules
 
-| Path                                              | Responsibility                                           |
-| ------------------------------------------------- | -------------------------------------------------------- |
-| `src/app/(site)/page.tsx`                         | Landing page                                             |
-| `src/app/calendar/page.tsx`                       | Calendar route entry                                     |
-| `src/components/molecules/CalendarExperience.tsx` | Live state, modal, navigation and midnight orchestration |
-| `src/components/molecules/TearOffSheet.tsx`       | Sheet face and tear animation presentation               |
-| `src/lib/calendar.ts`                             | Date/lunar/quote/background utilities                    |
-| `src/lib/i18n.ts`                                 | Locale registry, detection and messages                  |
-| `src/lib/use-weather.ts`                          | Open-Meteo fetch/cache state                             |
-| `public/sw.js`                                    | Service-worker cache implementation                      |
+| Path                                                                         | Responsibility                                           |
+| ---------------------------------------------------------------------------- | -------------------------------------------------------- |
+| `packages/apps/mobile/tauri/src/app/page.tsx`                                | Calendar route entry (root `/`)                          |
+| `packages/apps/mobile/tauri/src/components/molecules/CalendarExperience.tsx` | Live state, modal, navigation and midnight orchestration |
+| `packages/libs/calendar/src/TearOffSheet.tsx`                                | Sheet face and tear animation presentation               |
+| `packages/libs/calendar/src/calendar.ts`                                     | Date/lunar/quote/background utilities                    |
+| `packages/libs/calendar/src/i18n.ts`                                         | Locale registry, detection and messages                  |
+| `packages/apps/mobile/tauri/src/lib/use-weather.ts`                          | Open-Meteo fetch/cache state                             |
+| `packages/apps/mobile/tauri/public/sw.js`                                    | Service-worker cache implementation                      |
 
 ## State ownership
 

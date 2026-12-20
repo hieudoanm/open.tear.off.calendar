@@ -35,12 +35,12 @@ reloads while still varying by day.
 
 ## Built-in annual events
 
-`packages/landing/src/data/events.ts` contains the annual event dataset migrated
-from Omni. Entries are matched by Gregorian month/day every year and include
-birthdays, holidays, celebrations, releases, milestones and organisational
-founding dates. They are read-only application data, bundled statically and
-therefore available offline. Personal events remain separate so users can
-add/delete their own reminders without mutating the built-in dataset.
+`packages/apps/mobile/tauri/src/data/events.ts` contains the annual event
+dataset migrated from Omni. Entries are matched by Gregorian month/day every
+year and include birthdays, holidays, celebrations, releases, milestones and
+organisational founding dates. They are read-only application data, bundled
+statically and therefore available offline. Personal events remain separate so
+users can add/delete their own reminders without mutating the built-in dataset.
 
 ## Weather data
 

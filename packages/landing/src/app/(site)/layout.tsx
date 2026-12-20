@@ -11,7 +11,6 @@ const NAV_LINKS = [
   { label: 'Features', href: '#features' },
   { label: 'Setup', href: '#setup' },
   { label: 'Downloads', href: '/downloads/' },
-  { label: 'Calendar', href: '/calendar/' },
 ];
 
 const SiteLayout: FC<{ children: ReactNode }> = ({ children }) => (

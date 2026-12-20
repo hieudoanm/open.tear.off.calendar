@@ -59,7 +59,7 @@ const Home: FC = () => (
     <Hero
       title="Turn a retired phone into a tear-off calendar that changes at midnight."
       description="An offline-first vertical calendar for old phones and tablets, with lunar dates, coordinate-based weather, local events and a daily tear-off animation."
-      primary={{ label: 'Open the calendar', href: '/calendar/' }}
+      primary={{ label: 'Get the calendar', href: '/downloads/' }}
       secondary={{ label: 'Setup steps', href: '#setup' }}
       stats={[
         { value: '9', label: 'languages' },
@@ -67,9 +67,9 @@ const Home: FC = () => (
         { value: '0', label: 'accounts required' },
       ]}>
       <Link
-        href="/calendar/"
+        href="/downloads/"
         className="mx-auto block w-full max-w-72"
-        aria-label="Open the live calendar">
+        aria-label="Get the calendar">
         <LandingCalendarPreview />
       </Link>
     </Hero>
@@ -120,7 +120,7 @@ const Home: FC = () => (
     <CTA
       title="Ready to use the device as a calendar?"
       description="Open the live view once while online, then leave it running as an always-on tear-off calendar."
-      primary={{ label: 'Open the calendar', href: '/calendar/' }}
+      primary={{ label: 'Get the calendar', href: '/downloads/' }}
       secondary={{
         label: 'View source',
         href: 'https://github.com/hieudoanm/open.tear.off.calendar',

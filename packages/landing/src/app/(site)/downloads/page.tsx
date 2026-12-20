@@ -46,11 +46,11 @@ const MOBILE: DownloadCell[] = [
   {
     name: 'Web app (PWA)',
     icon: PiGlobe,
-    desc: 'No download needed — open the calendar in any browser, then use “Add to Home Screen” for a full-screen offline install.',
+    desc: 'Progressive web app — build the static export and host it anywhere, then use “Add to Home Screen” for a full-screen offline install.',
     assets: [
       {
-        label: 'Open the calendar',
-        href: 'https://hieudoanm.github.io/open.tear.off.calendar/calendar/',
+        label: 'Source on GitHub',
+        href: GITHUB,
       },
     ],
   },
@@ -59,15 +59,15 @@ const MOBILE: DownloadCell[] = [
 const SOURCE_STEPS: { label: string; cmd: string }[] = [
   {
     label: 'Web app',
-    cmd: 'git clone https://github.com/hieudoanm/open.tear.off.calendar && cd open.tear.off.calendar && pnpm install && pnpm dev',
+    cmd: 'git clone https://github.com/hieudoanm/open.tear.off.calendar && cd open.tear.off.calendar && pnpm install && pnpm --filter @open-tear-off-calendar/mobile dev',
   },
   {
     label: 'Android APK',
-    cmd: 'cd open.tear.off.calendar/packages/landing && pnpm tauri:android:init && pnpm tauri:android:build',
+    cmd: 'cd open.tear.off.calendar/packages/apps/mobile/tauri && pnpm tauri:android:init && pnpm tauri:android:build',
   },
   {
     label: 'iOS archive',
-    cmd: 'cd open.tear.off.calendar/packages/landing && pnpm tauri:ios:init && pnpm tauri:ios:build',
+    cmd: 'cd open.tear.off.calendar/packages/apps/mobile/tauri && pnpm tauri:ios:init && pnpm tauri:ios:build',
   },
 ];
 
@@ -89,16 +89,12 @@ const Downloads: FC = () => (
         title: 'Install as a web app',
         content: (
           <p className="text-base-content/60 text-sm">
-            The calendar is a progressive web app: open{' '}
-            <a
-              href="https://hieudoanm.github.io/open.tear.off.calendar/calendar/"
-              className="text-primary">
-              the calendar
-            </a>{' '}
-            in the device browser, connect once so the offline snapshot is
-            cached, then choose <strong>Add to Home Screen</strong>. It launches
-            full screen, works offline and tears itself over at midnight — no
-            app store required.
+            The calendar ships as a progressive web app under{' '}
+            <code>packages/apps/mobile/tauri</code>: build the static export,
+            host it on any static server, open it in the device browser, connect
+            once so the offline snapshot is cached, then choose{' '}
+            <strong>Add to Home Screen</strong>. It launches full screen, works
+            offline and tears itself over at midnight — no app store required.
           </p>
         ),
       },

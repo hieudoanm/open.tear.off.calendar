@@ -20,7 +20,7 @@ the Calendar tab. The selection persists in localStorage under
 
 ## Message ownership
 
-`packages/landing/src/lib/i18n.ts` owns locale metadata and messages. Panels
+`packages/libs/calendar/src/i18n.ts` owns locale metadata and messages. Panels
 receive a `messages` object rather than importing translation state directly;
 this keeps rendering testable and makes missing keys easier to audit.
 

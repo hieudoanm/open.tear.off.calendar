@@ -77,28 +77,28 @@ jobs:
       - name: Cache cargo
         uses: Swatinem/rust-cache@v2.9.3
         with:
-          workspaces: packages/landing/src-tauri
+          workspaces: packages/apps/mobile/tauri/src-tauri
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
       - name: Initialize Android project
         if: matrix.platform == 'android'
-        working-directory: packages/landing
+        working-directory: packages/apps/mobile/tauri
         run: |
           pnpm exec tauri android init --ci --skip-targets-install
           node scripts/tauri-mobile-orient.mjs
 
       - name: Build debug APK
         if: matrix.platform == 'android'
-        working-directory: packages/landing
+        working-directory: packages/apps/mobile/tauri
         run: pnpm exec tauri android build --ci --debug --apk --target aarch64
 
       - name: Stage APK
         if: matrix.platform == 'android'
         shell: bash
         run: |
-          APK="$(find packages/landing/src-tauri/gen/android/app/build/outputs/apk -name '*.apk' | head -n 1)"
+          APK="$(find packages/apps/mobile/tauri/src-tauri/gen/android/app/build/outputs/apk -name '*.apk' | head -n 1)"
           test -n "$APK"
           cp "$APK" open-tear-off-calendar-android.apk
 
@@ -113,21 +113,21 @@ jobs:
 
       - name: Initialize iOS project
         if: matrix.platform == 'ios'
-        working-directory: packages/landing
+        working-directory: packages/apps/mobile/tauri
         run: |
           pnpm exec tauri ios init --ci --skip-targets-install
           node scripts/tauri-mobile-orient.mjs
 
       - name: Build unsigned iOS archive
         if: matrix.platform == 'ios'
-        working-directory: packages/landing
+        working-directory: packages/apps/mobile/tauri
         run: pnpm exec tauri ios build --ci --debug --no-sign --archive-only
 
       - name: Package iOS archive
         if: matrix.platform == 'ios'
         shell: bash
         run: |
-          ARCHIVE="$(find packages/landing/src-tauri/gen/apple/build -maxdepth 1 -name '*.xcarchive' -print -quit)"
+          ARCHIVE="$(find packages/apps/mobile/tauri/src-tauri/gen/apple/build -maxdepth 1 -name '*.xcarchive' -print -quit)"
           test -n "$ARCHIVE"
           cd "$(dirname "$ARCHIVE")"
           zip -qry "$GITHUB_WORKSPACE/open-tear-off-calendar-ios.xcarchive.zip" "$(basename "$ARCHIVE")"

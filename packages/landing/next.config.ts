@@ -2,7 +2,6 @@ import type { NextConfig } from 'next';
 
 const NODE_ENV = process.env.NODE_ENV ?? 'development';
 const BASE_PATH = '/open.tear.off.calendar';
-const IS_TAURI_BUILD = process.env.TAURI_BUILD === '1';
 
 const nextConfig: NextConfig = {
   turbopack: {
@@ -13,9 +12,10 @@ const nextConfig: NextConfig = {
     },
   },
   output: 'export',
+  transpilePackages: ['@open-tear-off-calendar/calendar'],
   trailingSlash: true,
-  basePath: NODE_ENV === 'production' && !IS_TAURI_BUILD ? BASE_PATH : '',
-  assetPrefix: NODE_ENV === 'production' && !IS_TAURI_BUILD ? BASE_PATH : '',
+  basePath: NODE_ENV === 'production' ? BASE_PATH : '',
+  assetPrefix: NODE_ENV === 'production' ? BASE_PATH : '',
   images: { unoptimized: true },
 };
 

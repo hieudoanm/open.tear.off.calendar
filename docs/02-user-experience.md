@@ -8,7 +8,7 @@ A concise monochrome landing page. It explains why the application exists, shows
 the actual interface direction and provides one obvious call to action to open
 the calendar.
 
-### `/calendar/`
+### Calendar app (`packages/apps/mobile/tauri`, route `/`)
 
 The dedicated calendar surface. It fills the viewport edge-to-edge and avoids
 page scrolling. The main sheet hierarchy is:

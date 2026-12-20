@@ -8,6 +8,7 @@ on:
     branches: ['master']
     paths:
       - 'packages/landing/**'
+      - 'packages/libs/**'
       - '.github/workflows/ci-landing.yaml'
       - 'pnpm-lock.yaml'
       - 'pnpm-workspace.yaml'
@@ -17,6 +18,7 @@ on:
   pull_request:
     paths:
       - 'packages/landing/**'
+      - 'packages/libs/**'
       - '.github/workflows/ci-landing.yaml'
       - 'pnpm-lock.yaml'
       - 'pnpm-workspace.yaml'
@@ -58,16 +60,24 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Check formatting
-        run: pnpm --filter @open-tear-off-calendar/landing run format:check
+        run: |
+          pnpm --filter @open-tear-off-calendar/landing run format:check
+          pnpm --filter @open-tear-off-calendar/calendar run format:check
 
-      - name: Lint landing
-        run: pnpm --filter @open-tear-off-calendar/landing run lint
+      - name: Lint packages
+        run: |
+          pnpm --filter @open-tear-off-calendar/calendar run lint
+          pnpm --filter @open-tear-off-calendar/landing run lint
 
-      - name: Typecheck landing
-        run: pnpm --filter @open-tear-off-calendar/landing run typecheck
+      - name: Typecheck packages
+        run: |
+          pnpm --filter @open-tear-off-calendar/calendar run typecheck
+          pnpm --filter @open-tear-off-calendar/landing run typecheck
 
-      - name: Test landing
-        run: pnpm --filter @open-tear-off-calendar/landing run test
+      - name: Test packages
+        run: |
+          pnpm --filter @open-tear-off-calendar/calendar run test
+          pnpm --filter @open-tear-off-calendar/landing run test
 
       - name: Build landing (Next.js static export)
         run: pnpm --filter @open-tear-off-calendar/landing run build

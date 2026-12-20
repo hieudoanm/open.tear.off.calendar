@@ -2,7 +2,7 @@
   "name": "Open Tear-Off Calendar",
   "short_name": "Tear-Off",
   "description": "An offline-first vertical tear-off calendar for retired phones and tablets.",
-  "start_url": "./calendar/",
+  "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
   "orientation": "portrait",

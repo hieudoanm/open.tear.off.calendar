@@ -39,9 +39,7 @@ const caveat = Caveat({
 const themeInit = `(function(){try{var d=document.documentElement;var t=localStorage.getItem('tearoff-theme')||'tearoff-light';d.setAttribute('data-theme',t);}catch(e){}})();`;
 
 const BASE =
-  process.env.NODE_ENV === 'production' && process.env.TAURI_BUILD !== '1'
-    ? '/open.tear.off.calendar'
-    : '';
+  process.env.NODE_ENV === 'production' ? '/open.tear.off.calendar' : '';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://hieudoanm.github.io/open.tear.off.calendar'),

@@ -4,26 +4,25 @@ Next.js 16 + Tailwind CSS v4 + DaisyUI 5 static site.
 
 ## Structure
 
-- `packages/landing/src/app/(site)/page.tsx` — landing page
-- `packages/landing/src/app/calendar/page.tsx` — actual one-screen calendar
-  route
-- `packages/landing/src/components/molecules/CalendarExperience.tsx` — live
-  calendar, midnight tear scheduling, modal shell
-- `packages/landing/src/components/molecules/TearOffSheet.tsx` — physical
-  tear-off sheet presentation
-- `packages/landing/src/lib/calendar.ts` — lunar/date/weather/background
-  utilities
-- `packages/landing/src/lib/use-weather.ts` — Open-Meteo loading and cache
-  behavior
-- `packages/landing/src/data/events.ts` — migrated annual events dataset
-  (birthdays, holidays and foundings) matched by Gregorian month/day
-- `packages/landing/public/sw.js` — offline runtime cache
-- `packages/landing/src-tauri/` — Tauri v2 mobile shell; generated `gen/` is
-  ignored and created by init commands
-- `packages/landing/scripts/tauri-mobile-orient.mjs` — post-init portrait
-  orientation patch for generated Android/iOS projects
-- `packages/data/quotes.json` — motivational quote dataset; refresh with
-  `cd packages/data && uv run update.py`
+- `packages/landing/` — marketing site (`/`, `/downloads`) + installable PWA
+  shell; consumes the shared calendar library for the hero preview
+- `packages/apps/mobile/tauri/` — `@open-tear-off-calendar/mobile`, the calendar
+  app itself: Next.js static export at `/` wrapped by a Tauri v2 shell
+  (`src-tauri/`, generated `gen/` ignored) for Android/iOS/desktop
+- `packages/libs/calendar/` — `@open-tear-off-calendar/calendar`, shared
+  calendar domain code: lunar/date/weather/background utilities, i18n messages,
+  observances, `TearOffSheet`, `useIsClient`, `quotes.json`
+- `packages/apps/mobile/tauri/src/components/molecules/CalendarExperience.tsx` —
+  live calendar, midnight tear scheduling, modal shell
+- `packages/apps/mobile/tauri/src/lib/use-weather.ts` — Open-Meteo loading and
+  cache behavior
+- `packages/apps/mobile/tauri/src/data/events.ts` — migrated annual events
+  dataset (birthdays, holidays and foundings) matched by Gregorian month/day
+- `packages/apps/mobile/tauri/public/sw.js` — offline runtime cache
+- `packages/apps/mobile/tauri/scripts/tauri-mobile-orient.mjs` — post-init
+  portrait orientation patch for generated Android/iOS projects
+- `packages/libs/calendar/src/quotes.json` — motivational quote dataset; refresh
+  with `cd packages/data && uv run update.py`
 - `assets/` — branding SVG masters and generated PNGs; run `make assets` after
   editing masters
 - `docs/` — numbered product/engineering documentation; update it with behavior
@@ -62,10 +61,10 @@ make verify
 - Preserve offline-first behavior. Lunar dates and events are local; weather
   must degrade to cached data or a clear internet-required state.
 - Dependencies are pinned. The production build must remain a static export.
-- Mobile builds use `TAURI_BUILD=1` so the GitHub Pages base path is removed;
-  `scripts/prepare-mobile.mjs` copies the calendar HTML to the Tauri entry
-  point. iOS CI produces an unsigned xcarchive because installable IPAs require
-  Apple signing credentials.
+- The calendar app builds a plain static export (no base path) at
+  `packages/apps/mobile/tauri/out/`; Tauri's `frontendDist` points there. iOS CI
+  produces an unsigned xcarchive because installable IPAs require Apple signing
+  credentials.
 - Commits use conventional-commit messages; `.husky/pre-commit` runs lint-staged
   and `.husky/commit-msg` runs commitlint.
 - CI builds the web export, Android APK, unsigned iOS archive and rolling

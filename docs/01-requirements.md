@@ -5,7 +5,7 @@
 | Area           | Requirement                                                                                                         |
 | -------------- | ------------------------------------------------------------------------------------------------------------------- |
 | Landing        | `/` explains the product and links to the calendar.                                                                 |
-| Calendar route | `/calendar/` fits one viewport without page scrolling.                                                              |
+| Calendar route | the calendar route (`/` in `packages/apps/mobile/tauri`) fits one viewport without page scrolling.                  |
 | Layout         | Calendar surface fills the viewport; primary content is constrained to a readable narrow measure.                   |
 | Date display   | Show Gregorian day, weekday, month/year, lunar date, zodiac/Gan-Zhi, quote, ISO week and year progress.             |
 | Navigation     | Previous/next day buttons plus a centered Today button hidden while viewing today.                                  |

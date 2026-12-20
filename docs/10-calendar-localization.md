@@ -9,8 +9,8 @@ local midnight.
 ## Lunar calendar
 
 Lunar month/day, Gan-Zhi and zodiac information are calculated locally in
-`packages/landing/src/lib/calendar.ts`. This is core functionality and must not
-depend on network access.
+`packages/libs/calendar/src/calendar.ts`. This is core functionality and must
+not depend on network access.
 
 ## Festivals and solar terms
 

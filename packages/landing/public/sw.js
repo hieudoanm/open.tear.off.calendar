@@ -1,7 +1,6 @@
 const CACHE_NAME = 'open-tear-off-calendar-v2';
 const CORE_URLS = [
   './',
-  './calendar/',
   './manifest.json',
   './icon.svg',
   './icon-192.png',
@@ -41,7 +40,7 @@ const primeCache = async () => {
   const cache = await caches.open(CACHE_NAME);
   await Promise.allSettled(CORE_URLS.map((url) => cacheResponse(cache, url)));
 
-  const pages = ['./', './calendar/'];
+  const pages = ['./'];
   const assetUrls = new Set();
   for (const page of pages) {
     const request = new Request(scopedUrl(page));
@@ -102,7 +101,7 @@ self.addEventListener('fetch', (event) => {
             .then(
               (cached) =>
                 cached ||
-                caches.match(scopedUrl('./calendar/')) ||
+                caches.match(scopedUrl('./')) ||
                 caches.match(scopedUrl('./'))
             )
             .then((fallback) => fallback || Response.error())

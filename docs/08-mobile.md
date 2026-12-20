@@ -2,13 +2,14 @@
 
 ## Tauri shell
 
-`packages/landing/src-tauri/` is a Tauri v2 shell around the static calendar. It
-targets Android and iOS with a portrait-only, full-screen mobile setup.
+`packages/apps/mobile/tauri/src-tauri/` is a Tauri v2 shell around the static
+calendar export (`packages/apps/mobile/tauri`). It targets Android and iOS with
+a portrait-only, full-screen mobile setup.
 
 ## Local commands
 
 ```bash
-cd packages/landing
+cd packages/apps/mobile/tauri
 pnpm tauri:dev
 pnpm tauri:android:init   # requires Android SDK + NDK
 pnpm tauri:android:dev
@@ -31,9 +32,9 @@ configuration. Those secrets must never be committed.
 
 ## Build details
 
-`TAURI_BUILD=1` removes the GitHub Pages base path. `prepare-mobile.mjs` copies
-`out/calendar/index.html` over `out/index.html` so the application opens
-directly into the calendar rather than the marketing landing page.
+The app builds a plain static export with the calendar at the root route `/`, so
+`frontendDist` (`../out`) opens directly into the calendar — no base path or
+entry-point rewrite is needed.
 
 ## Release signing
 

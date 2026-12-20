@@ -7,17 +7,7 @@
     "dev": "next dev",
     "prebuild": "rimraf .next out",
     "build": "next build",
-    "prebuild:mobile": "rimraf .next out",
-    "build:mobile": "TAURI_BUILD=1 next build && node scripts/prepare-mobile.mjs",
     "start": "next start",
-    "tauri": "tauri",
-    "tauri:dev": "tauri dev",
-    "tauri:android:init": "tauri android init && node scripts/tauri-mobile-orient.mjs",
-    "tauri:android:dev": "tauri android dev",
-    "tauri:android:build": "tauri android build",
-    "tauri:ios:init": "tauri ios init && node scripts/tauri-mobile-orient.mjs",
-    "tauri:ios:dev": "tauri ios dev",
-    "tauri:ios:build": "tauri ios build",
     "format": "prettier --cache --write .",
     "format:check": "prettier --cache --check .",
     "lint": "eslint .",
@@ -25,19 +15,15 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@tauri-apps/plugin-notification": "2.8.1",
     "daisyui": "5.8.3",
-    "lunar-typescript": "1.8.8",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-icons": "5.7.0",
-    "suncalc": "2.1.4",
-    "tz-lookup": "6.1.25"
+    "@open-tear-off-calendar/calendar": "workspace:*"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.5",
-    "@tauri-apps/cli": "2.13.1",
     "@testing-library/react": "16.3.3",
     "@types/node": "26.6.12",
     "@types/react": "19.3.4",

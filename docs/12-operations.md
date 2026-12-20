@@ -53,7 +53,7 @@ make assets
 ```
 
 This regenerates PNG brand assets and syncs browser/PWA icons, logos and social
-images into `packages/landing/public`.
+images into `packages/apps/mobile/tauri/public`.
 
 ## Troubleshooting
 
