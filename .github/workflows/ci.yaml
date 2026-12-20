@@ -19,7 +19,6 @@ concurrency:
 jobs:
   mobile-android:
     name: Mobile - Android APK
-    needs: landing-build
     runs-on: ubuntu-latest
     timeout-minutes: 60
 
@@ -96,7 +95,6 @@ jobs:
 
   mobile-ios:
     name: Mobile - iOS Archive
-    needs: landing-build
     runs-on: macos-latest
     timeout-minutes: 60
 
