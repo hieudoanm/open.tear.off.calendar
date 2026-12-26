@@ -77,7 +77,7 @@ jobs:
       - name: Test packages
         run: |
           pnpm --filter @open-tear-off-calendar/calendar run test
-          pnpm --filter @open-tear-off-calendar/landing run test
+          pnpm --filter @open-tear-off-calendar/landing run test:coverage
 
       - name: Build landing (Next.js static export)
         run: pnpm --filter @open-tear-off-calendar/landing run build
