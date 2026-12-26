@@ -12,7 +12,8 @@
     "format:check": "prettier --cache --check .",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
     "@open-tear-off-calendar/calendar": "workspace:*",
@@ -25,6 +26,7 @@
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.5",
+    "@testing-library/jest-dom": "8.0.0",
     "@testing-library/react": "16.3.3",
     "@types/node": "26.6.12",
     "@types/react": "19.3.4",
