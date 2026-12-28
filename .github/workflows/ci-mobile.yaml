@@ -42,12 +42,11 @@ jobs:
         with:
           install: 'node rust'
 
-      - name: Set up JDK
+      - name: Set up java via ovm
         if: matrix.platform == 'android'
-        uses: actions/setup-java@v6.3.0
+        uses: hieudoanm/open.version.manager@master
         with:
-          distribution: temurin
-          java-version: '25.0.5+100000002.0.LTS'
+          install: 'java'
 
       - name: Set up Android SDK
         if: matrix.platform == 'android'
