@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { PiX } from 'react-icons/pi';
 import CalendarPanel from '@/components/molecules/CalendarPanel';
 import DynamicBackground from '@/components/molecules/DynamicBackground';
+import EpochPanel from '@/components/molecules/EpochPanel';
 import EventsPanel from '@/components/molecules/EventsPanel';
 import TasksPanel from '@/components/molecules/TasksPanel';
 import SettingsPanel from '@/components/molecules/SettingsPanel';
@@ -251,7 +252,7 @@ const CalendarExperience: FC = () => {
   const [tearFrom, setTearFrom] = useState<Date | null>(null);
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [detailsTab, setDetailsTab] = useState<
-    'calendar' | 'events' | 'tasks' | 'weather' | 'settings'
+    'calendar' | 'events' | 'tasks' | 'weather' | 'epoch' | 'settings'
   >('calendar');
   const [events, setEvents] = useState<CalendarEvent[]>(() =>
     typeof window === 'undefined' ? [] : sortEvents(readStoredEvents())
@@ -1051,6 +1052,14 @@ const CalendarExperience: FC = () => {
               <button
                 type="button"
                 role="tab"
+                aria-selected={detailsTab === 'epoch'}
+                className={`btn btn-sm ${detailsTab === 'epoch' ? 'btn-primary' : 'btn-ghost'}`}
+                onClick={() => setDetailsTab('epoch')}>
+                {messages.epoch}
+              </button>
+              <button
+                type="button"
+                role="tab"
                 aria-selected={detailsTab === 'settings'}
                 className={`btn btn-sm ${detailsTab === 'settings' ? 'btn-primary' : 'btn-ghost'}`}
                 onClick={() => setDetailsTab('settings')}>
@@ -1116,6 +1125,8 @@ const CalendarExperience: FC = () => {
                   onRefresh={refresh}
                   messages={messages}
                 />
+              ) : detailsTab === 'epoch' ? (
+                <EpochPanel messages={messages} />
               ) : (
                 <SettingsPanel
                   accentScheme={accentScheme}
