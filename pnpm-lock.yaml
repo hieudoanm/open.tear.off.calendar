@@ -207,7 +207,7 @@ importers:
         specifier: 2.11.17
         version: 2.11.17
 
-  packages/apps/mobile/tauri:
+  packages/apps/cross/tauri:
     dependencies:
       '@open-tear-off-calendar/calendar':
         specifier: workspace:*

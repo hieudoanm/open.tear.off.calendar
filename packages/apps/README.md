@@ -5,11 +5,11 @@ and tablets.
 
 ## Platforms
 
-| Path                            | App                                                                         | Status |
-| ------------------------------- | --------------------------------------------------------------------------- | ------ |
-| [`mobile/tauri`](mobile/tauri/) | Tear-off calendar for Android/iOS — Tauri 2 shell wrapping the static build | active |
+| Path                          | App                                                                         | Status |
+| ----------------------------- | --------------------------------------------------------------------------- | ------ |
+| [`cross/tauri`](cross/tauri/) | Tear-off calendar for Android/iOS — Tauri 2 shell wrapping the static build | active |
 
-Future platforms slot in as sibling directories — `apps/mobile/…`,
+Future platforms slot in as sibling directories — `apps/cross/…`,
 `apps/desktop/<toolkit>/` — without touching shared logic.
 
 ## Conventions

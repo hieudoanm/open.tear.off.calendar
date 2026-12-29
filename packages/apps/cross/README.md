@@ -1,4 +1,4 @@
-# packages/apps/mobile — OpenTearOffCalendar mobile app
+# packages/apps/cross — OpenTearOffCalendar mobile app
 
 The tear-off calendar application: a Next.js 16 static export (single route `/`,
 no base path) wrapped by a Tauri v2 shell for Android/iOS/desktop. Calendar
@@ -9,7 +9,7 @@ the shared `packages/libs/calendar` package
 
 ## Layout
 
-- `tauri/` (`@open-tear-off-calendar/mobile`) — the app:
+- `tauri/` (`@open-tear-off-calendar/tauri`) — the app:
   - `src/app/` — single route `/` rendering `CalendarExperience`
   - `src/components/molecules/` — calendar UI (experience, panels, sheet chrome)
   - `src/lib/`, `src/data/` — app-only state: weather, tasks, events dataset,

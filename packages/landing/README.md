@@ -4,8 +4,8 @@ Next.js 16 App Router static export + Tailwind CSS v4 + DaisyUI 5. Marketing
 site (`/`, `/downloads`) deployed to GitHub Pages under
 `/open.tear.off.calendar/`, plus the installable PWA shell.
 
-The calendar application itself lives in `packages/apps/mobile/tauri`
-(`@open-tear-off-calendar/mobile`); shared calendar domain code (lunar dates,
+The calendar application itself lives in `packages/apps/cross/tauri`
+(`@open-tear-off-calendar/tauri`); shared calendar domain code (lunar dates,
 i18n, `TearOffSheet`) lives in `packages/libs/calendar`
 (`@open-tear-off-calendar/calendar`).
 

@@ -59,15 +59,15 @@ const MOBILE: DownloadCell[] = [
 const SOURCE_STEPS: { label: string; cmd: string }[] = [
   {
     label: 'Web app',
-    cmd: 'git clone https://github.com/hieudoanm/open.tear.off.calendar && cd open.tear.off.calendar && pnpm install && pnpm --filter @open-tear-off-calendar/mobile dev',
+    cmd: 'git clone https://github.com/hieudoanm/open.tear.off.calendar && cd open.tear.off.calendar && pnpm install && pnpm --filter @open-tear-off-calendar/tauri dev',
   },
   {
     label: 'Android APK',
-    cmd: 'cd open.tear.off.calendar/packages/apps/mobile/tauri && pnpm tauri:android:init && pnpm tauri:android:build',
+    cmd: 'cd open.tear.off.calendar/packages/apps/cross/tauri && pnpm tauri:android:init && pnpm tauri:android:build',
   },
   {
     label: 'iOS archive',
-    cmd: 'cd open.tear.off.calendar/packages/apps/mobile/tauri && pnpm tauri:ios:init && pnpm tauri:ios:build',
+    cmd: 'cd open.tear.off.calendar/packages/apps/cross/tauri && pnpm tauri:ios:init && pnpm tauri:ios:build',
   },
 ];
 
@@ -90,7 +90,7 @@ const Downloads: FC = () => (
         content: (
           <p className="text-base-content/60 text-sm">
             The calendar ships as a progressive web app under{' '}
-            <code>packages/apps/mobile/tauri</code>: build the static export,
+            <code>packages/apps/cross/tauri</code>: build the static export,
             host it on any static server, open it in the device browser, connect
             once so the offline snapshot is cached, then choose{' '}
             <strong>Add to Home Screen</strong>. It launches full screen, works

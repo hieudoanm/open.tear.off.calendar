@@ -1,4 +1,4 @@
-# AGENTS.md — @open-tear-off-calendar/mobile
+# AGENTS.md — @open-tear-off-calendar/tauri
 
 The tear-off calendar application: a Next.js 16 static export (calendar at route
 `/`, no base path) wrapped by a Tauri v2 shell for Android/iOS/desktop.

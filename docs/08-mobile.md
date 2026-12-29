@@ -2,14 +2,14 @@
 
 ## Tauri shell
 
-`packages/apps/mobile/tauri/src-tauri/` is a Tauri v2 shell around the static
-calendar export (`packages/apps/mobile/tauri`). It targets Android and iOS with
-a portrait-only, full-screen mobile setup.
+`packages/apps/cross/tauri/src-tauri/` is a Tauri v2 shell around the static
+calendar export (`packages/apps/cross/tauri`). It targets Android and iOS with a
+portrait-only, full-screen mobile setup.
 
 ## Local commands
 
 ```bash
-cd packages/apps/mobile/tauri
+cd packages/apps/cross/tauri
 pnpm tauri:dev
 pnpm tauri:android:init   # requires Android SDK + NDK
 pnpm tauri:android:dev

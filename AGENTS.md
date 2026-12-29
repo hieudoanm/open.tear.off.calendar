@@ -6,20 +6,20 @@ Next.js 16 + Tailwind CSS v4 + DaisyUI 5 static site.
 
 - `packages/landing/` — marketing site (`/`, `/downloads`) + installable PWA
   shell; consumes the shared calendar library for the hero preview
-- `packages/apps/mobile/tauri/` — `@open-tear-off-calendar/mobile`, the calendar
+- `packages/apps/cross/tauri/` — `@open-tear-off-calendar/tauri`, the calendar
   app itself: Next.js static export at `/` wrapped by a Tauri v2 shell
   (`src-tauri/`, generated `gen/` ignored) for Android/iOS/desktop
 - `packages/libs/calendar/` — `@open-tear-off-calendar/calendar`, shared
   calendar domain code: lunar/date/weather/background utilities, i18n messages,
   observances, `TearOffSheet`, `useIsClient`, `quotes.json`
-- `packages/apps/mobile/tauri/src/components/molecules/CalendarExperience.tsx` —
+- `packages/apps/cross/tauri/src/components/molecules/CalendarExperience.tsx` —
   live calendar, midnight tear scheduling, modal shell
-- `packages/apps/mobile/tauri/src/lib/use-weather.ts` — Open-Meteo loading and
+- `packages/apps/cross/tauri/src/lib/use-weather.ts` — Open-Meteo loading and
   cache behavior
-- `packages/apps/mobile/tauri/src/data/events.ts` — migrated annual events
+- `packages/apps/cross/tauri/src/data/events.ts` — migrated annual events
   dataset (birthdays, holidays and foundings) matched by Gregorian month/day
-- `packages/apps/mobile/tauri/public/sw.js` — offline runtime cache
-- `packages/apps/mobile/tauri/scripts/tauri-mobile-orient.mjs` — post-init
+- `packages/apps/cross/tauri/public/sw.js` — offline runtime cache
+- `packages/apps/cross/tauri/scripts/tauri-mobile-orient.mjs` — post-init
   portrait orientation patch for generated Android/iOS projects
 - `packages/libs/calendar/src/quotes.json` — motivational quote dataset; refresh
   with `cd packages/data && uv run update.py`
@@ -62,7 +62,7 @@ make verify
   must degrade to cached data or a clear internet-required state.
 - Dependencies are pinned. The production build must remain a static export.
 - The calendar app builds a plain static export (no base path) at
-  `packages/apps/mobile/tauri/out/`; Tauri's `frontendDist` points there. iOS CI
+  `packages/apps/cross/tauri/out/`; Tauri's `frontendDist` points there. iOS CI
   produces an unsigned xcarchive because installable IPAs require Apple signing
   credentials.
 - Commits use conventional-commit messages; `.husky/pre-commit` runs lint-staged

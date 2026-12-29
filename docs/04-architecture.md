@@ -4,7 +4,7 @@
 
 ```text
 packages/landing/             Marketing site + PWA shell
-packages/apps/mobile/tauri/  Calendar app (Next.js export) + Tauri v2 shell
+packages/apps/cross/tauri/  Calendar app (Next.js export) + Tauri v2 shell
 packages/libs/calendar/      Shared calendar domain library
 packages/data/                Quote refresh script
 assets/             Branding masters and generated rasters
@@ -35,7 +35,7 @@ The browser runtime owns:
 
 The landing site is served by GitHub Pages under `/open.tear.off.calendar/` and
 applies that base path in production. The calendar app
-(`packages/apps/mobile/tauri`) builds a plain static export with no base path —
+(`packages/apps/cross/tauri`) builds a plain static export with no base path —
 the calendar is the root route `/` — which Tauri's `frontendDist` serves
 directly. Both apps consume shared calendar code from
 `@open-tear-off-calendar/calendar` (`packages/libs/calendar`).

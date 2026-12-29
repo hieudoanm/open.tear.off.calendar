@@ -12,8 +12,8 @@ and keeps working offline after the first online visit.
 
 ![Tear-off Calendar midnight tear-off animation](assets/demo/tear-off.gif)
 
-**Web app:** the calendar is a PWA inside `packages/apps/mobile/tauri` — build
-it from source (see
+**Web app:** the calendar is a PWA inside `packages/apps/cross/tauri` — build it
+from source (see
 [Downloads](https://hieudoanm.github.io/open.tear.off.calendar/downloads/)).
 
 ## Features
@@ -78,15 +78,15 @@ it from source (see
 
 ## Repository layout
 
-| Path                          | Component                                              | Stack                                         |
-| ----------------------------- | ------------------------------------------------------ | --------------------------------------------- |
-| `packages/landing/`           | Marketing site + PWA shell                             | Next.js 16, React, Tailwind CSS v4, DaisyUI 5 |
-| `packages/apps/mobile/tauri/` | Calendar app — Next.js export + Tauri v2 mobile shell  | Next.js 16, React, Tauri v2, Rust             |
-| `packages/libs/calendar/`     | Shared calendar domain library (lunar, i18n, sheet UI) | TypeScript, React                             |
-| `packages/data/`              | Quote refresh script                                   | Python/uv                                     |
-| `assets/`                     | Branding masters and generated rasters                 | SVG/PNG                                       |
-| `docs/`                       | Product and engineering documentation                  | Markdown                                      |
-| `.github/`                    | CI, release automation and community templates         | GitHub Actions                                |
+| Path                         | Component                                              | Stack                                         |
+| ---------------------------- | ------------------------------------------------------ | --------------------------------------------- |
+| `packages/landing/`          | Marketing site + PWA shell                             | Next.js 16, React, Tailwind CSS v4, DaisyUI 5 |
+| `packages/apps/cross/tauri/` | Calendar app — Next.js export + Tauri v2 mobile shell  | Next.js 16, React, Tauri v2, Rust             |
+| `packages/libs/calendar/`    | Shared calendar domain library (lunar, i18n, sheet UI) | TypeScript, React                             |
+| `packages/data/`             | Quote refresh script                                   | Python/uv                                     |
+| `assets/`                    | Branding masters and generated rasters                 | SVG/PNG                                       |
+| `docs/`                      | Product and engineering documentation                  | Markdown                                      |
+| `.github/`                   | CI, release automation and community templates         | GitHub Actions                                |
 
 Detailed documentation starts at [`docs/README.md`](docs/README.md).
 
@@ -101,11 +101,11 @@ Open:
 
 - Landing page: <http://localhost:3000/>
 - Calendar app: <http://localhost:3100/>
-  (`pnpm --filter @open-tear-off-calendar/mobile dev`)
+  (`pnpm --filter @open-tear-off-calendar/tauri dev`)
 
 The landing production build is a static export in `packages/landing/out/`
 configured for GitHub Pages under `/open.tear.off.calendar/`; the calendar app
-exports to `packages/apps/mobile/tauri/out/` with no base path.
+exports to `packages/apps/cross/tauri/out/` with no base path.
 
 Open the calendar once while online before using a device offline. This lets the
 service worker cache the application shell and lets weather store a recent
@@ -127,13 +127,13 @@ lint-staged and `commit-msg` validates conventional commits.
 
 ## Mobile shell
 
-`packages/apps/mobile/tauri/src-tauri/` wraps the statically exported calendar
+`packages/apps/cross/tauri/src-tauri/` wraps the statically exported calendar
 with Tauri v2. The app builds a plain static export (calendar at `/`, no base
 path) into `out/`, which `frontendDist` serves directly; generated Android and
 iOS projects are locked to portrait orientation.
 
 ```bash
-cd packages/apps/mobile/tauri
+cd packages/apps/cross/tauri
 pnpm tauri:dev             # local Tauri shell
 pnpm tauri:android:init    # requires Android SDK + NDK
 pnpm tauri:android:dev
