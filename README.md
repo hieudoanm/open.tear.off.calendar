@@ -76,20 +76,6 @@ from source (see
 - **Mobile shell** — Tauri Android/iOS artifacts built in CI, using native
   notifications for event reminders when running inside the shell.
 
-## Repository layout
-
-| Path                         | Component                                              | Stack                                         |
-| ---------------------------- | ------------------------------------------------------ | --------------------------------------------- |
-| `packages/landing/`          | Marketing site + PWA shell                             | Next.js 16, React, Tailwind CSS v4, DaisyUI 5 |
-| `packages/apps/cross/tauri/` | Calendar app — Next.js export + Tauri v2 mobile shell  | Next.js 16, React, Tauri v2, Rust             |
-| `packages/libs/calendar/`    | Shared calendar domain library (lunar, i18n, sheet UI) | TypeScript, React                             |
-| `packages/data/`             | Quote refresh script                                   | Python/uv                                     |
-| `assets/`                    | Branding masters and generated rasters                 | SVG/PNG                                       |
-| `docs/`                      | Product and engineering documentation                  | Markdown                                      |
-| `.github/`                   | CI, release automation and community templates         | GitHub Actions                                |
-
-Detailed documentation starts at [`docs/README.md`](docs/README.md).
-
 ## Quick start
 
 ```bash
@@ -110,20 +96,6 @@ exports to `packages/apps/cross/tauri/out/` with no base path.
 Open the calendar once while online before using a device offline. This lets the
 service worker cache the application shell and lets weather store a recent
 snapshot for the selected coordinates.
-
-## Development
-
-```bash
-pnpm build       # static production build
-pnpm lint        # ESLint through Turborepo
-pnpm typecheck   # TypeScript checks
-pnpm test        # Vitest tests
-pnpm format      # Prettier write
-make verify      # main local verification gate
-```
-
-Git hooks are installed by `pnpm install` through Husky. `pre-commit` runs
-lint-staged and `commit-msg` validates conventional commits.
 
 ## Mobile shell
 
@@ -152,8 +124,7 @@ signing credentials and provisioning. See
 
 ## Contributing
 
-Please read [`CONTRIBUTING.md`](CONTRIBUTING.md). Keep the product local-first:
-no accounts, analytics, telemetry or required backend.
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
