@@ -23,7 +23,8 @@
     "lint:fix": "eslint . --fix",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "e2e:screenshots": "node e2e/screenshots.mjs"
   },
   "dependencies": {
     "@open-tear-off-calendar/calendar": "workspace:*",
@@ -49,6 +50,7 @@
     "eslint-config-next": "16.5.3",
     "jsdom": "31.3.0",
     "kill-port": "2.0.1",
+    "playwright": "1.66.1",
     "prettier": "3.10.3",
     "prettier-plugin-tailwindcss": "0.8.1",
     "rimraf": "6.1.6",
