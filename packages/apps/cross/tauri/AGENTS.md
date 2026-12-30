@@ -28,6 +28,7 @@ pnpm tauri:dev            # Tauri shell against the dev server
 pnpm tauri:android:{init,dev,build}   # requires Android SDK + NDK
 pnpm tauri:ios:{init,dev,build}       # requires Xcode tooling
 pnpm lint && pnpm typecheck && pnpm test
+pnpm e2e:screenshots  # capture production screenshots into screenshots/ (run `pnpm build` first)
 ```
 
 ## Conventions
