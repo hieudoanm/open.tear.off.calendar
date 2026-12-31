@@ -41,6 +41,29 @@ const themeInit = `(function(){try{var d=document.documentElement;var t=localSto
 const BASE =
   process.env.NODE_ENV === 'production' ? '/open.tear.off.calendar' : '';
 
+const JSON_LD = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      name: 'Open Tear-Off Calendar',
+      url: 'https://hieudoanm.github.io/open.tear.off.calendar',
+      description:
+        'An offline-first vertical tear-off calendar with lunar dates, local events, weather and a midnight tear animation — designed for retired phones and tablets.',
+    },
+    {
+      '@type': 'SoftwareApplication',
+      name: 'Open Tear-Off Calendar',
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'Any',
+      description:
+        'An offline-first vertical tear-off calendar with lunar dates, local events, weather and a midnight tear animation — designed for retired phones and tablets.',
+      url: 'https://hieudoanm.github.io/open.tear.off.calendar',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    },
+  ],
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://hieudoanm.github.io/open.tear.off.calendar'),
   title: {
@@ -78,6 +101,7 @@ export const metadata: Metadata = {
       'Turn an old phone or tablet into a vertical tear-off calendar with lunar dates, weather, local events and offline support.',
     images: ['/og.png'],
   },
+  twitter: { card: 'summary_large_image', images: ['/og.png'] },
 };
 
 const RootLayout: FC<{ children: ReactNode }> = ({ children }) => (
@@ -90,6 +114,10 @@ const RootLayout: FC<{ children: ReactNode }> = ({ children }) => (
       <script dangerouslySetInnerHTML={{ __html: themeInit }} />
       <ServiceWorkerRegister />
       {children}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
+      />
     </body>
   </html>
 );
