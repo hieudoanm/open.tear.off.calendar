@@ -1,12 +1,12 @@
 import type { FC } from 'react';
 import { PiCaretLeft, PiCaretRight } from 'react-icons/pi';
-import type { CalendarEvent } from '@open-tear-off-calendar/calendar';
+import type { CalendarEvent } from '@open.tear.off.calendar/calendar';
 import {
   dateKey,
   eventOccursOn,
   getLunarInfo,
-} from '@open-tear-off-calendar/calendar';
-import type { Locale, Messages } from '@open-tear-off-calendar/calendar';
+} from '@open.tear.off.calendar/calendar';
+import type { Locale, Messages } from '@open.tear.off.calendar/calendar';
 
 type WeekStripProps = {
   date: Date;

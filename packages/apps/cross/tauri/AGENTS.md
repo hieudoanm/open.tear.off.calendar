@@ -1,4 +1,4 @@
-# AGENTS.md — @open-tear-off-calendar/tauri
+# AGENTS.md — @open.tear.off.calendar/tauri
 
 The tear-off calendar application: a Next.js 16 static export (calendar at route
 `/`, no base path) wrapped by a Tauri v2 shell for Android/iOS/desktop.
@@ -16,7 +16,7 @@ The tear-off calendar application: a Next.js 16 static export (calendar at route
 
 Shared calendar domain code (lunar/date utilities, i18n messages,
 `TearOffSheet`, `useIsClient`) is **not** here — it lives in
-`packages/libs/calendar` (`@open-tear-off-calendar/calendar`) and is consumed
+`packages/libs/calendar` (`@open.tear.off.calendar/calendar`) and is consumed
 via `transpilePackages`.
 
 ## Commands

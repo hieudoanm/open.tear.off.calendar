@@ -9,7 +9,7 @@ import EpochPanel from '@/components/molecules/EpochPanel';
 import EventsPanel from '@/components/molecules/EventsPanel';
 import TasksPanel from '@/components/molecules/TasksPanel';
 import SettingsPanel from '@/components/molecules/SettingsPanel';
-import { TearOffSheet } from '@open-tear-off-calendar/calendar';
+import { TearOffSheet } from '@open.tear.off.calendar/calendar';
 import WeekStrip from '@/components/molecules/WeekStrip';
 import WeatherPanel from '@/components/molecules/WeatherPanel';
 import { annualEventsForDate } from '@/lib/annual-events';
@@ -24,7 +24,7 @@ import { ACCENT_STORAGE_KEY, isAccentScheme } from '@/lib/accent';
 import type {
   CalendarEvent,
   LocationSetting,
-} from '@open-tear-off-calendar/calendar';
+} from '@open.tear.off.calendar/calendar';
 import {
   DEFAULT_LOCATION,
   dateKey,
@@ -35,7 +35,7 @@ import {
   parseCustomQuotes,
   roundCoordinate,
   weatherLabel,
-} from '@open-tear-off-calendar/calendar';
+} from '@open.tear.off.calendar/calendar';
 import { allPhotoKeys, photoByKey } from '@/lib/photo-store';
 import { useWakeLock } from '@/lib/use-wake-lock';
 import {
@@ -67,11 +67,11 @@ import {
   readPreferences,
 } from '@/lib/preferences';
 import { useBattery } from '@/lib/use-battery';
-import { useIsClient } from '@open-tear-off-calendar/calendar';
+import { useIsClient } from '@open.tear.off.calendar/calendar';
 import { useOnlineStatus } from '@/lib/use-online';
 import { useWeather } from '@/lib/use-weather';
-import type { Locale } from '@open-tear-off-calendar/calendar';
-import { getMessages, isLocale } from '@open-tear-off-calendar/calendar';
+import type { Locale } from '@open.tear.off.calendar/calendar';
+import { getMessages, isLocale } from '@open.tear.off.calendar/calendar';
 import type { CalendarTask } from '@/lib/tasks';
 import {
   TASKS_STORAGE_KEY,

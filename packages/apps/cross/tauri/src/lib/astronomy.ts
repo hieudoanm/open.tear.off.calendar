@@ -5,7 +5,7 @@ import {
   getTimes,
 } from 'suncalc';
 import tzLookup from 'tz-lookup';
-import type { LocationSetting } from '@open-tear-off-calendar/calendar';
+import type { LocationSetting } from '@open.tear.off.calendar/calendar';
 
 export type SunTimes = {
   sunrise: Date | null;

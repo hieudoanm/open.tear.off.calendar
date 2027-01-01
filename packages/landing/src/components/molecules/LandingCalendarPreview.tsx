@@ -2,9 +2,9 @@
 
 import type { FC } from 'react';
 import { useMemo, useState } from 'react';
-import { TearOffSheet } from '@open-tear-off-calendar/calendar';
-import { getLunarInfo } from '@open-tear-off-calendar/calendar';
-import { useIsClient } from '@open-tear-off-calendar/calendar';
+import { TearOffSheet } from '@open.tear.off.calendar/calendar';
+import { getLunarInfo } from '@open.tear.off.calendar/calendar';
+import { useIsClient } from '@open.tear.off.calendar/calendar';
 
 const LandingCalendarPreview: FC = () => {
   const ready = useIsClient();

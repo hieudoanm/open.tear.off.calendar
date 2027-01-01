@@ -6,10 +6,10 @@ Next.js 16 + Tailwind CSS v4 + DaisyUI 5 static site.
 
 - `packages/landing/` — marketing site (`/`, `/downloads`) + installable PWA
   shell; consumes the shared calendar library for the hero preview
-- `packages/apps/cross/tauri/` — `@open-tear-off-calendar/tauri`, the calendar
+- `packages/apps/cross/tauri/` — `@open.tear.off.calendar/tauri`, the calendar
   app itself: Next.js static export at `/` wrapped by a Tauri v2 shell
   (`src-tauri/`, generated `gen/` ignored) for Android/iOS/desktop
-- `packages/libs/calendar/` — `@open-tear-off-calendar/calendar`, shared
+- `packages/libs/calendar/` — `@open.tear.off.calendar/calendar`, shared
   calendar domain code: lunar/date/weather/background utilities, i18n messages,
   observances, `TearOffSheet`, `useIsClient`, `quotes.json`
 - `packages/apps/cross/tauri/src/components/molecules/CalendarExperience.tsx` —

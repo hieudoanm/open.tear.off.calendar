@@ -1,6 +1,6 @@
 import type { FC } from 'react';
-import { dateKey } from '@open-tear-off-calendar/calendar';
-import type { Locale, Messages } from '@open-tear-off-calendar/calendar';
+import { dateKey } from '@open.tear.off.calendar/calendar';
+import type { Locale, Messages } from '@open.tear.off.calendar/calendar';
 
 type MiniMonthCalendarProps = {
   date: Date;

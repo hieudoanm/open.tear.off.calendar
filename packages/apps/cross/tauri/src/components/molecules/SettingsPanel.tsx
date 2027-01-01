@@ -9,11 +9,11 @@ import {
 } from 'react-icons/pi';
 import { addPhoto, clearPhotos, photoCount } from '@/lib/photo-store';
 import type { AccentScheme } from '@/lib/accent';
-import type { Locale, Messages } from '@open-tear-off-calendar/calendar';
-import { LOCALES } from '@open-tear-off-calendar/calendar';
+import type { Locale, Messages } from '@open.tear.off.calendar/calendar';
+import { LOCALES } from '@open.tear.off.calendar/calendar';
 import type { CalendarPreferences } from '@/lib/preferences';
 import { HOLIDAY_REGIONS } from '@/data/public-holidays';
-import { QUOTE_CATEGORIES } from '@open-tear-off-calendar/calendar';
+import { QUOTE_CATEGORIES } from '@open.tear.off.calendar/calendar';
 import type { BatteryState } from '@/lib/use-battery';
 
 export type CountdownOption = {

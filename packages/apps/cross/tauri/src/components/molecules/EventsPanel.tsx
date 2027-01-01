@@ -15,12 +15,12 @@ import {
   annualEventAnniversary,
   annualEventMeta,
 } from '@/lib/annual-events';
-import type { CalendarEvent } from '@open-tear-off-calendar/calendar';
-import { eventDayOfSpan } from '@open-tear-off-calendar/calendar';
+import type { CalendarEvent } from '@open.tear.off.calendar/calendar';
+import { eventDayOfSpan } from '@open.tear.off.calendar/calendar';
 import type { EventCountdown } from '@/lib/date-metrics';
 import { formatCountdown } from '@/lib/date-metrics';
 import { eventsToIcs, parseIcsEvents } from '@/lib/ics';
-import type { Messages } from '@open-tear-off-calendar/calendar';
+import type { Messages } from '@open.tear.off.calendar/calendar';
 
 type EventsPanelProps = {
   events: CalendarEvent[];

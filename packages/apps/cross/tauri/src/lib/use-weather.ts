@@ -5,8 +5,8 @@ import type {
   LocationSetting,
   WeatherSnapshot,
   WeatherStatus,
-} from '@open-tear-off-calendar/calendar';
-import { weatherCacheKey } from '@open-tear-off-calendar/calendar';
+} from '@open.tear.off.calendar/calendar';
+import { weatherCacheKey } from '@open.tear.off.calendar/calendar';
 
 type OpenMeteoResponse = {
   current?: {

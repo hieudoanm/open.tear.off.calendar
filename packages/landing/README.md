@@ -5,9 +5,9 @@ site (`/`, `/downloads`) deployed to GitHub Pages under
 `/open.tear.off.calendar/`, plus the installable PWA shell.
 
 The calendar application itself lives in `packages/apps/cross/tauri`
-(`@open-tear-off-calendar/tauri`); shared calendar domain code (lunar dates,
+(`@open.tear.off.calendar/tauri`); shared calendar domain code (lunar dates,
 i18n, `TearOffSheet`) lives in `packages/libs/calendar`
-(`@open-tear-off-calendar/calendar`).
+(`@open.tear.off.calendar/calendar`).
 
 ## Commands
 

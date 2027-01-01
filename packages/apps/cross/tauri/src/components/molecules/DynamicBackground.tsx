@@ -3,7 +3,7 @@ import {
   backgroundArtwork,
   backgroundColor,
   dateKey,
-} from '@open-tear-off-calendar/calendar';
+} from '@open.tear.off.calendar/calendar';
 
 const DynamicBackground: FC<{ date: Date; photoUrl?: string | null }> = ({
   date,

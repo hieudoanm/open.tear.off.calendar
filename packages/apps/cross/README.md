@@ -4,12 +4,12 @@ The tear-off calendar application: a Next.js 16 static export (single route `/`,
 no base path) wrapped by a Tauri v2 shell for Android/iOS/desktop. Calendar
 domain code (lunar/date utilities, i18n, `TearOffSheet`, `useIsClient`) lives in
 the shared `packages/libs/calendar` package
-(`@open-tear-off-calendar/calendar`), consumed via `transpilePackages`. See
+(`@open.tear.off.calendar/calendar`), consumed via `transpilePackages`. See
 `tauri/AGENTS.md` for details.
 
 ## Layout
 
-- `tauri/` (`@open-tear-off-calendar/tauri`) — the app:
+- `tauri/` (`@open.tear.off.calendar/tauri`) — the app:
   - `src/app/` — single route `/` rendering `CalendarExperience`
   - `src/components/molecules/` — calendar UI (experience, panels, sheet chrome)
   - `src/lib/`, `src/data/` — app-only state: weather, tasks, events dataset,

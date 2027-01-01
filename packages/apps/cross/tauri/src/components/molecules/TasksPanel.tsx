@@ -3,7 +3,7 @@
 import type { FC, FormEvent } from 'react';
 import { useState } from 'react';
 import { PiCheckCircle, PiCircle, PiPlus, PiTrash } from 'react-icons/pi';
-import type { Messages } from '@open-tear-off-calendar/calendar';
+import type { Messages } from '@open.tear.off.calendar/calendar';
 import type { CalendarTask } from '@/lib/tasks';
 import { completedTasks, pendingTasks } from '@/lib/tasks';
 

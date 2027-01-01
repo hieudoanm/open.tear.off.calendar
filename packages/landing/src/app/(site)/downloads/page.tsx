@@ -59,7 +59,7 @@ const MOBILE: DownloadCell[] = [
 const SOURCE_STEPS: { label: string; cmd: string }[] = [
   {
     label: 'Web app',
-    cmd: 'git clone https://github.com/hieudoanm/open.tear.off.calendar && cd open.tear.off.calendar && pnpm install && pnpm --filter @open-tear-off-calendar/tauri dev',
+    cmd: 'git clone https://github.com/hieudoanm/open.tear.off.calendar && cd open.tear.off.calendar && pnpm install && pnpm --filter @open.tear.off.calendar/tauri dev',
   },
   {
     label: 'Android APK',

@@ -38,7 +38,7 @@ applies that base path in production. The calendar app
 (`packages/apps/cross/tauri`) builds a plain static export with no base path —
 the calendar is the root route `/` — which Tauri's `frontendDist` serves
 directly. Both apps consume shared calendar code from
-`@open-tear-off-calendar/calendar` (`packages/libs/calendar`).
+`@open.tear.off.calendar/calendar` (`packages/libs/calendar`).
 
 ## Offline flow
 

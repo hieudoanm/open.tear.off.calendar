@@ -1,5 +1,5 @@
 {
-  "name": "@open-tear-off-calendar/landing",
+  "name": "@open.tear.off.calendar/landing",
   "version": "0.0.1",
   "private": true,
   "scripts": {
@@ -16,7 +16,7 @@
     "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
-    "@open-tear-off-calendar/calendar": "workspace:*",
+    "@open.tear.off.calendar/calendar": "workspace:*",
     "daisyui": "5.8.3",
     "motion": "15.0.3",
     "next": "16.5.3",

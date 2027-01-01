@@ -3,12 +3,12 @@ import MiniMonthCalendar from '@/components/molecules/MiniMonthCalendar';
 import ZodiacMark from '@/components/molecules/ZodiacMark';
 import type { MoonPhaseInfo, SunPosition, SunTimes } from '@/lib/astronomy';
 import { azimuthDegrees } from '@/lib/astronomy';
-import type { LunarInfo } from '@open-tear-off-calendar/calendar';
+import type { LunarInfo } from '@open.tear.off.calendar/calendar';
 import {
   formatDateLong,
   formatShortTime,
   quoteForDate,
-} from '@open-tear-off-calendar/calendar';
+} from '@open.tear.off.calendar/calendar';
 import type {
   EventCountdown,
   IsoWeekInfo,
@@ -17,7 +17,7 @@ import type {
   ZodiacYearCountdown,
 } from '@/lib/date-metrics';
 import { formatCountdown } from '@/lib/date-metrics';
-import type { Locale, Messages } from '@open-tear-off-calendar/calendar';
+import type { Locale, Messages } from '@open.tear.off.calendar/calendar';
 import { onThisDayFor } from '@/data/on-this-day';
 import { dailyWordFor } from '@/data/daily-words';
 import { seasonalProduceFor } from '@/data/seasonal-produce';
@@ -25,7 +25,7 @@ import type { CalendarPreferences } from '@/lib/preferences';
 import {
   moonPhaseMessage,
   zodiacMessage,
-} from '@open-tear-off-calendar/calendar';
+} from '@open.tear.off.calendar/calendar';
 
 const CalendarRow: FC<{ label: string; value: string }> = ({
   label,

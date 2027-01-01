@@ -209,7 +209,7 @@ importers:
 
   packages/apps/cross/tauri:
     dependencies:
-      '@open-tear-off-calendar/calendar':
+      '@open.tear.off.calendar/calendar':
         specifier: workspace:*
         version: link:../../../libs/calendar
       '@tauri-apps/plugin-notification':
@@ -297,7 +297,7 @@ importers:
 
   packages/landing:
     dependencies:
-      '@open-tear-off-calendar/calendar':
+      '@open.tear.off.calendar/calendar':
         specifier: workspace:*
         version: link:../libs/calendar
       daisyui:

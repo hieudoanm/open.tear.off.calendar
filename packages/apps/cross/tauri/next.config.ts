@@ -10,7 +10,7 @@ const nextConfig: NextConfig = {
   },
   output: 'export',
   trailingSlash: true,
-  transpilePackages: ['@open-tear-off-calendar/calendar'],
+  transpilePackages: ['@open.tear.off.calendar/calendar'],
   images: { unoptimized: true },
 };
 

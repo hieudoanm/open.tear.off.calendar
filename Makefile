@@ -28,13 +28,13 @@ demo-gif: ## Convert the captured tear-off MP4 into a GIF
 	./assets/mp4-to-gif.sh assets/demo/tear-off.mp4 assets/demo/tear-off.gif 15 480
 
 mobile-ios: ## Build an unsigned local iOS archive
-	pnpm --filter @open-tear-off-calendar/tauri exec tauri ios build --ci --debug --no-sign --archive-only
+	pnpm --filter @open.tear.off.calendar/tauri exec tauri ios build --ci --debug --no-sign --archive-only
 
 mobile-android: ## Build a local debug Android APK (requires SDK/NDK)
-	pnpm --filter @open-tear-off-calendar/tauri exec tauri android build --debug --apk --target aarch64
+	pnpm --filter @open.tear.off.calendar/tauri exec tauri android build --debug --apk --target aarch64
 
 verify: ## Run the main local verification gate
-	pnpm --filter @open-tear-off-calendar/landing format:check
+	pnpm --filter @open.tear.off.calendar/landing format:check
 	pnpm lint
 	pnpm typecheck
 	pnpm test

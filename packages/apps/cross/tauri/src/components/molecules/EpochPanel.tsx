@@ -2,7 +2,7 @@
 
 import type { FC } from 'react';
 import { useMemo, useState } from 'react';
-import type { Messages } from '@open-tear-off-calendar/calendar';
+import type { Messages } from '@open.tear.off.calendar/calendar';
 import type { EpochMode } from '@/lib/epoch';
 import { DAY_MS, toEpoch, toUtcString } from '@/lib/epoch';
 

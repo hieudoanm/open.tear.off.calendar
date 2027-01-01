@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { AnnualEvent } from '@/data/events';
 import { moonPhaseForDate, sunTimesForDate } from '@/lib/astronomy';
-import { DEFAULT_LOCATION } from '@open-tear-off-calendar/calendar';
+import { DEFAULT_LOCATION } from '@open.tear.off.calendar/calendar';
 import {
   formatCountdown,
   annualEventCountdown,
@@ -13,12 +13,12 @@ import {
   nextSolarTermCountdown,
   nextZodiacYearCountdown,
 } from '@/lib/date-metrics';
-import { getMessages } from '@open-tear-off-calendar/calendar';
+import { getMessages } from '@open.tear.off.calendar/calendar';
 import {
   christianObservances,
   hebrewObservances,
   islamicObservances,
-} from '@open-tear-off-calendar/calendar';
+} from '@open.tear.off.calendar/calendar';
 
 const annual = (month: number, date: number, title: string): AnnualEvent => ({
   year: 1,

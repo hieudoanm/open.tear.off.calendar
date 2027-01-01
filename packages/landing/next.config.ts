@@ -12,7 +12,7 @@ const nextConfig: NextConfig = {
     },
   },
   output: 'export',
-  transpilePackages: ['@open-tear-off-calendar/calendar'],
+  transpilePackages: ['@open.tear.off.calendar/calendar'],
   trailingSlash: true,
   basePath: NODE_ENV === 'production' ? BASE_PATH : '',
   assetPrefix: NODE_ENV === 'production' ? BASE_PATH : '',

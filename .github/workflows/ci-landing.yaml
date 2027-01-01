@@ -53,26 +53,26 @@ jobs:
 
       - name: Check formatting
         run: |
-          pnpm --filter @open-tear-off-calendar/landing run format:check
-          pnpm --filter @open-tear-off-calendar/calendar run format:check
+          pnpm --filter @open.tear.off.calendar/landing run format:check
+          pnpm --filter @open.tear.off.calendar/calendar run format:check
 
       - name: Lint packages
         run: |
-          pnpm --filter @open-tear-off-calendar/calendar run lint
-          pnpm --filter @open-tear-off-calendar/landing run lint
+          pnpm --filter @open.tear.off.calendar/calendar run lint
+          pnpm --filter @open.tear.off.calendar/landing run lint
 
       - name: Typecheck packages
         run: |
-          pnpm --filter @open-tear-off-calendar/calendar run typecheck
-          pnpm --filter @open-tear-off-calendar/landing run typecheck
+          pnpm --filter @open.tear.off.calendar/calendar run typecheck
+          pnpm --filter @open.tear.off.calendar/landing run typecheck
 
       - name: Test packages
         run: |
-          pnpm --filter @open-tear-off-calendar/calendar run test
-          pnpm --filter @open-tear-off-calendar/landing run test:coverage
+          pnpm --filter @open.tear.off.calendar/calendar run test
+          pnpm --filter @open.tear.off.calendar/landing run test:coverage
 
       - name: Build landing (Next.js static export)
-        run: pnpm --filter @open-tear-off-calendar/landing run build
+        run: pnpm --filter @open.tear.off.calendar/landing run build
 
       - name: Delete stale Pages artifacts
         uses: actions/github-script@v9.0.0

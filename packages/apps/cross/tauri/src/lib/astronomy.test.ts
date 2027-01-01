@@ -6,7 +6,7 @@ import {
   sunTimesForDate,
   utcOffsetMinutes,
 } from '@/lib/astronomy';
-import type { LocationSetting } from '@open-tear-off-calendar/calendar';
+import type { LocationSetting } from '@open.tear.off.calendar/calendar';
 
 const HANOI: LocationSetting = { lat: 21.0285, lng: 105.8542, label: 'Hanoi' };
 const LONDON: LocationSetting = { lat: 51.5074, lng: -0.1278, label: 'London' };

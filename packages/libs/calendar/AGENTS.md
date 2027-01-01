@@ -1,4 +1,4 @@
-# AGENTS.md — @open-tear-off-calendar/calendar
+# AGENTS.md — @open.tear.off.calendar/calendar
 
 Shared calendar domain library consumed by `packages/landing` (hero preview) and
 `packages/apps/cross/tauri` (the app). Ships TypeScript source directly —

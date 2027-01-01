@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { describe, expect, it, vi, afterEach } from 'vitest';
 import { act, renderHook } from '@testing-library/react';
-import { useIsClient } from '@open-tear-off-calendar/calendar';
+import { useIsClient } from '@open.tear.off.calendar/calendar';
 import { useOnlineStatus } from '@/lib/use-online';
 import { useBattery } from '@/lib/use-battery';
 import { useWakeLock } from '@/lib/use-wake-lock';

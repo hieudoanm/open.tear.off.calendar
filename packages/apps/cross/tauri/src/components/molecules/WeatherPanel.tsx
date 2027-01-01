@@ -15,13 +15,13 @@ import type {
   LocationSetting,
   WeatherSnapshot,
   WeatherStatus,
-} from '@open-tear-off-calendar/calendar';
+} from '@open.tear.off.calendar/calendar';
 import {
   formatShortTime,
   roundCoordinate,
   weatherLabel,
-} from '@open-tear-off-calendar/calendar';
-import type { Messages } from '@open-tear-off-calendar/calendar';
+} from '@open.tear.off.calendar/calendar';
+import type { Messages } from '@open.tear.off.calendar/calendar';
 
 const HourlySparkline: FC<{
   temperature: (number | null)[];

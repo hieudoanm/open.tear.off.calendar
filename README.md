@@ -87,7 +87,7 @@ Open:
 
 - Landing page: <http://localhost:3000/>
 - Calendar app: <http://localhost:3100/>
-  (`pnpm --filter @open-tear-off-calendar/tauri dev`)
+  (`pnpm --filter @open.tear.off.calendar/tauri dev`)
 
 The landing production build is a static export in `packages/landing/out/`
 configured for GitHub Pages under `/open.tear.off.calendar/`; the calendar app

@@ -1,8 +1,8 @@
 import { Solar } from 'lunar-typescript';
 import type { AnnualEvent } from '@/data/events';
-import type { CalendarEvent } from '@open-tear-off-calendar/calendar';
-import { zodiacEnglish } from '@open-tear-off-calendar/calendar';
-import type { Messages } from '@open-tear-off-calendar/calendar';
+import type { CalendarEvent } from '@open.tear.off.calendar/calendar';
+import { zodiacEnglish } from '@open.tear.off.calendar/calendar';
+import type { Messages } from '@open.tear.off.calendar/calendar';
 
 export type IsoWeekInfo = {
   week: number;

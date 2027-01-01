@@ -1,4 +1,4 @@
-import type { CalendarEvent } from '@open-tear-off-calendar/calendar';
+import type { CalendarEvent } from '@open.tear.off.calendar/calendar';
 
 const pad2 = (value: number): string => String(value).padStart(2, '0');
 

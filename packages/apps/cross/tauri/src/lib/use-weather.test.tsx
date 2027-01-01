@@ -2,8 +2,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { useWeather } from '@/lib/use-weather';
-import { weatherCacheKey } from '@open-tear-off-calendar/calendar';
-import type { LocationSetting } from '@open-tear-off-calendar/calendar';
+import { weatherCacheKey } from '@open.tear.off.calendar/calendar';
+import type { LocationSetting } from '@open.tear.off.calendar/calendar';
 
 const HANOI: LocationSetting = { lat: 21.0285, lng: 105.8542, label: 'Hanoi' };
 
